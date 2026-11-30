@@ -80,7 +80,7 @@ export function MenuStudio({ schema, onChange }: MenuStudioProps) {
   };
 
   return (
-    <div className="gb-editor-shell">
+    <div className={`gb-editor-shell${isEditorComposeMode ? '' : ' is-preview-mode'}`}>
       {/* Top Bar Contract: Zone 1 (Brand) — Zone 2 (Viewport Switches) — Zone 3 (Primary Actions) */}
       <header className="gb-topbar">
         <a
@@ -137,90 +137,90 @@ export function MenuStudio({ schema, onChange }: MenuStudioProps) {
       </header>
 
       {/* Main 3-Pane Gutenberg Workspace */}
-      <div className="gb-workspace-grid">
-        {/* Left Pane: Gutenberg Document Overview / Block List View */}
-        <aside className="gb-outline-sidebar">
-          <div className="gb-outline-header">
-            <span className="gb-outline-title">Cấu trúc Cây Block (List View)</span>
-            <span className="gb-tree-item-meta tabular-nums">
-              {schema.items.length} mục
-            </span>
-          </div>
+      <div className={`gb-workspace-grid${isEditorComposeMode ? '' : ' is-preview-mode'}`}>
+        {isEditorComposeMode && (
+          <aside className="gb-outline-sidebar">
+            <div className="gb-outline-header">
+              <span className="gb-outline-title">Cấu trúc Cây Block (List View)</span>
+              <span className="gb-tree-item-meta tabular-nums">
+                {schema.items.length} mục
+              </span>
+            </div>
 
-          <ul className="gb-tree-list">
-            {schema.items.map((item) => {
-              const isItemSelected = selectedItemId === item.id;
-              return (
-                <li
-                  key={item.id}
-                  className={`gb-tree-node ${isItemSelected ? 'is-selected' : ''}`}
-                >
-                  <div
-                    className="gb-tree-item-row"
-                    onClick={() => handleSelectItem(item.id)}
+            <ul className="gb-tree-list">
+              {schema.items.map((item) => {
+                const isItemSelected = selectedItemId === item.id;
+                return (
+                  <li
+                    key={item.id}
+                    className={`gb-tree-node ${isItemSelected ? 'is-selected' : ''}`}
                   >
-                    <div>
-                      <div className="gb-tree-item-name">{item.label}</div>
-                      <div className="gb-tree-item-meta">
-                        {item.submenuType} · {item.layoutMode}
+                    <div
+                      className="gb-tree-item-row"
+                      onClick={() => handleSelectItem(item.id)}
+                    >
+                      <div>
+                        <div className="gb-tree-item-name">{item.label}</div>
+                        <div className="gb-tree-item-meta">
+                          {item.submenuType} · {item.layoutMode}
+                        </div>
                       </div>
+
+                      {schema.items.length > 1 && (
+                        <button
+                          type="button"
+                          title="Xóa mục menu"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleDeleteTopItem(item.id);
+                          }}
+                          className="gb-toolbar-btn gb-toolbar-btn--danger"
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      )}
                     </div>
 
-                    {schema.items.length > 1 && (
-                      <button
-                        type="button"
-                        title="Xóa mục menu"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleDeleteTopItem(item.id);
-                        }}
-                        className="gb-toolbar-btn gb-toolbar-btn--danger"
-                      >
-                        <Trash2 size={13} />
-                      </button>
+                    {isItemSelected && item.columns.length > 0 && (
+                      <ul className="gb-tree-children">
+                        {item.columns.map((col) => (
+                          <li key={col.id}>
+                            <button
+                              type="button"
+                              onClick={() => handleSelectColumn(item.id, col.id)}
+                              className={`gb-tree-col-btn ${
+                                selectedColumnId === col.id ? 'is-active' : ''
+                              }`}
+                            >
+                              <span>{col.title}</span>
+                              <span className="tabular-nums">{col.blocks.length} blk</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
                     )}
-                  </div>
+                  </li>
+                );
+              })}
+            </ul>
 
-                  {isItemSelected && item.columns.length > 0 && (
-                    <ul className="gb-tree-children">
-                      {item.columns.map((col) => (
-                        <li key={col.id}>
-                          <button
-                            type="button"
-                            onClick={() => handleSelectColumn(item.id, col.id)}
-                            className={`gb-tree-col-btn ${
-                              selectedColumnId === col.id ? 'is-active' : ''
-                            }`}
-                          >
-                            <span>{col.title}</span>
-                            <span className="tabular-nums">{col.blocks.length} blk</span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+            <div className="gb-preset-box">
+              <span className="gb-outline-title">Khôi phục Mẫu Chuẩn</span>
+              <button
+                type="button"
+                onClick={() => {
+                  onChange(INITIAL_GUTENBERG_MENU);
+                  setSelectedItemId(INITIAL_GUTENBERG_MENU.items[0].id);
+                }}
+                className="gb-preset-btn"
+              >
+                <RotateCcw size={12} style={{ marginRight: 6, verticalAlign: 'middle' }} />
+                Khôi phục Cấu hình Mặc định
+              </button>
+            </div>
+          </aside>
+        )}
 
-          <div className="gb-preset-box">
-            <span className="gb-outline-title">Khôi phục Mẫu Chuẩn</span>
-            <button
-              type="button"
-              onClick={() => {
-                onChange(INITIAL_GUTENBERG_MENU);
-                setSelectedItemId(INITIAL_GUTENBERG_MENU.items[0].id);
-              }}
-              className="gb-preset-btn"
-            >
-              <RotateCcw size={12} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-              Khôi phục Cấu hình Mặc định
-            </button>
-          </div>
-        </aside>
-
-        {/* Center Pane: Direct Gutenberg Compose Canvas */}
         <main className="gb-canvas-area">
           <PolymorphicMenuCanvas
             schema={schema}
@@ -236,15 +236,16 @@ export function MenuStudio({ schema, onChange }: MenuStudioProps) {
           />
         </main>
 
-        {/* Right Pane: Gutenberg Settings Inspector */}
-        <GutenbergInspector
-          schema={schema}
-          selectedItemId={selectedItemId}
-          selectedColumnId={selectedColumnId}
-          selectedBlockId={selectedBlockId}
-          onUpdateSchema={onChange}
-          onSelectBlock={handleSelectBlock}
-        />
+        {isEditorComposeMode && (
+          <GutenbergInspector
+            schema={schema}
+            selectedItemId={selectedItemId}
+            selectedColumnId={selectedColumnId}
+            selectedBlockId={selectedBlockId}
+            onUpdateSchema={onChange}
+            onSelectBlock={handleSelectBlock}
+          />
+        )}
       </div>
     </div>
   );

@@ -1,0 +1,25 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "jankx/menu-wrapper",
+    "version": "2.0.1",
+    "title": "Menu Wrapper",
+    "category": "jankx",
+    "description": "Nhóm các Menu Item thành một thanh điều hướng.",
+    "textdomain": "jankx",
+    "editorScript": "file:./nested.js",
+    "editorStyle": "file:./editor.css",
+    "attributes": {
+        "label": {
+            "type": "string",
+            "default": "Menu chính"
+        }
+    },
+    "usesContext": [
+        "jankx/menuOrientation",
+        "jankx/menuGap"
+    ],
+    "supports": {
+        "html": false
+    }
+}

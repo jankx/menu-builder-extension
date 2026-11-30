@@ -17,10 +17,27 @@ class PolymorphicMenuBlock extends Block
      */
     public function render($attributes, $content, $block): string
     {
+        // Nested block tree (new format): delegate wrapper rendering to the
+        // nested block renderer while this class still owns the root block.
+        if (!empty($block->inner_blocks)) {
+            if (!class_exists(NestedMenuBlocks::class)) {
+                require_once __DIR__ . '/NestedMenuBlocks.php';
+            }
+            $nested = new NestedMenuBlocks($this->blockPath);
+            return $nested->renderBuilder($attributes, $content, $block);
+        }
+
         $schema = $this->resolveSchema($attributes);
 
         if (!$schema) {
             return '';
+        }
+
+        $extra_class = '';
+        $anchor = '';
+        if (is_array($attributes)) {
+            $extra_class = trim((string) ($attributes['className'] ?? ''));
+            $anchor = trim((string) ($attributes['anchor'] ?? ''));
         }
 
         ob_start();

@@ -1,0 +1,96 @@
+/* Editor-only adjustments: keep the Gutenberg canvas looking like the
+ * frontend while making the panel/appender areas editable. */
+
+.wp-block-jankx-polymorphic-menu.jankx-menu-editor {
+  max-width: 100%;
+  width: 100%;
+}
+
+/* Frontend hides these until JS opens them. In the editor they must stay
+ * visible so inner blocks can be selected, dragged and appended. */
+.jankx-menu-editor .poly-primary-nav,
+.jankx-menu-editor .poly-vertical-nav {
+  display: flex !important;
+  flex-wrap: wrap;
+}
+
+.jankx-menu-editor .poly-header-container {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  min-height: 72px;
+}
+
+.jankx-menu-editor .poly-site-header {
+  height: auto;
+  min-height: 72px;
+}
+
+.jankx-menu-editor .poly-menu-root-inner {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.jankx-menu-editor .poly-menu-item-inner {
+  display: block;
+  min-width: 0;
+}
+
+.jankx-menu-editor .poly-submenu {
+  display: block !important;
+  left: auto !important;
+  margin-top: 10px;
+  max-width: none !important;
+  position: relative !important;
+  right: auto !important;
+  top: auto !important;
+  width: auto !important;
+}
+
+.jankx-menu-editor .poly-submenu-grid {
+  width: 100%;
+}
+
+.jankx-menu-editor .poly-nav-item-wrap,
+.jankx-menu-editor .poly-vertical-item-wrap {
+  display: block;
+}
+
+/* Full mega menu should occupy the whole container in the canvas too. */
+.jankx-menu-editor .poly-nav-item-wrap--mega {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+.jankx-menu-editor .poly-submenu--mega {
+  width: 100% !important;
+}
+
+.jankx-menu-editor .poly-nav-link,
+.jankx-menu-editor .poly-vertical-link {
+  cursor: default;
+  pointer-events: none;
+}
+
+.jankx-menu-editor .poly-mobile-toggle-btn,
+.jankx-menu-editor .poly-compact-surface,
+.jankx-menu-editor .poly-push-drawer,
+.jankx-menu-editor .poly-scrim {
+  display: none !important;
+}
+
+.jankx-menu-editor .block-editor-button-block-appender {
+  margin: 6px 0;
+}
+
+.jankx-menu-editor .poly-primary-nav > .block-editor-button-block-appender,
+.jankx-menu-editor .poly-vertical-nav > .block-editor-button-block-appender {
+  align-self: center;
+}
+
+.jankx-menu-editor .gb-core-block-wrapper:hover,
+.jankx-menu-editor .poly-submenu-column:hover {
+  border-color: var(--border-strong, #cbd5e1);
+}

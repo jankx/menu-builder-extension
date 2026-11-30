@@ -1,0 +1,104 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "jankx/menu-item",
+    "version": "2.0.1",
+    "title": "Menu Item",
+    "category": "jankx",
+    "description": "Một mục điều hướng. Có thể chứa Mega Menu Grid hoặc Dropdown Menu.",
+    "textdomain": "jankx",
+    "editorScript": "file:./nested.js",
+    "editorStyle": "file:./editor.css",
+    "attributes": {
+        "id": {
+            "type": "string",
+            "default": ""
+        },
+        "label": {
+            "type": "string",
+            "default": "Mục mới"
+        },
+        "url": {
+            "type": "string",
+            "default": "#"
+        },
+        "submenuType": {
+            "type": "string",
+            "default": "none"
+        },
+        "trigger": {
+            "type": "string",
+            "default": "hover"
+        },
+        "widthPreset": {
+            "type": "string",
+            "default": "auto"
+        },
+        "layoutMode": {
+            "type": "string",
+            "default": "list"
+        },
+        "columnsCount": {
+            "type": "number",
+            "default": 1
+        },
+        "badgeText": {
+            "type": "string",
+            "default": ""
+        },
+        "isHighlightedCard": {
+            "type": "boolean",
+            "default": false
+        },
+        "role": {
+            "type": "string",
+            "default": "link"
+        },
+        "contentType": {
+            "type": "string",
+            "default": "link"
+        },
+        "description": {
+            "type": "string",
+            "default": ""
+        },
+        "level": {
+            "type": "number",
+            "default": 4
+        },
+        "buttonLabel": {
+            "type": "string",
+            "default": "Xem thêm"
+        },
+        "buttonVariant": {
+            "type": "string",
+            "default": "primary"
+        },
+        "placeholder": {
+            "type": "string",
+            "default": "Tìm kiếm..."
+        },
+        "imageCaption": {
+            "type": "string",
+            "default": ""
+        },
+        "imageAspect": {
+            "type": "string",
+            "default": "16:9"
+        },
+        "imageTheme": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "providesContext": {
+        "jankx/menuType": "submenuType"
+    },
+    "usesContext": [
+        "jankx/menuOrientation",
+        "jankx/menuParent"
+    ],
+    "supports": {
+        "html": false
+    }
+}

@@ -23,8 +23,19 @@ if (!$items) {
 
 $brand = (string) ($menu_attributes['brandName'] ?? 'Menu');
 $brand_logo = (string) ($menu_attributes['brandLogo'] ?? '');
+$brand_url = (string) ($menu_attributes['brandUrl'] ?? home_url('/'));
+$brand_mode = (string) ($menu_attributes['brandMode'] ?? 'text');
+$show_brand = array_key_exists('showBrand', $menu_attributes) ? !empty($menu_attributes['showBrand']) : true;
 $cta_label = (string) ($menu_attributes['ctaLabel'] ?? 'Get Started');
 $cta_url = (string) ($menu_attributes['ctaUrl'] ?? '#');
+$show_cta = array_key_exists('showCta', $menu_attributes) ? !empty($menu_attributes['showCta']) : true;
+$show_login = array_key_exists('showLogin', $menu_attributes) ? !empty($menu_attributes['showLogin']) : true;
+$login_label = (string) ($menu_attributes['loginLabel'] ?? 'Login');
+$mobile_toggle_label = (string) ($menu_attributes['mobileToggleLabel'] ?? 'Menu');
+$layout_mode = (string) ($menu_attributes['layout'] ?? 'menu');
+$show_search = !empty($menu_attributes['showSearch']);
+$search_placeholder = (string) ($menu_attributes['searchPlaceholder'] ?? 'Tìm kiếm...');
+$utility_actions = isset($menu_attributes['utilityActions']) && is_array($menu_attributes['utilityActions']) ? $menu_attributes['utilityActions'] : [];
 $orientation = ($menu_attributes['orientation'] ?? 'horizontal') === 'vertical' ? 'vertical' : 'horizontal';
 $expand_mode = ($menu_attributes['verticalExpandMode'] ?? 'flyout-right') === 'accordion-inline' ? 'accordion-inline' : 'flyout-right';
 $transform = (string) ($menu_attributes['mobileTransform'] ?? 'drawer-accordion');
@@ -79,9 +90,11 @@ $svg = static function (string $name, int $size = 16, string $class = ''): strin
 /* -------------------------------------------------------------------------
  * Core block content (mirrors CoreBlockRenderer with editor chrome off).
  * ---------------------------------------------------------------------- */
-$render_core_block = static function (array $blk) use ($svg): string {
+$render_core_block = null;
+$render_core_block = static function (array $blk) use ($svg, &$render_core_block): string {
     $name = (string) ($blk['blockName'] ?? '');
     $att = isset($blk['attributes']) && is_array($blk['attributes']) ? $blk['attributes'] : [];
+    $inner_blocks = isset($blk['innerBlocks']) && is_array($blk['innerBlocks']) ? $blk['innerBlocks'] : [];
     $inner = '';
 
     switch ($name) {
@@ -179,6 +192,45 @@ $render_core_block = static function (array $blk) use ($svg): string {
         case 'core/separator':
             $inner = '<hr class="gb-block-separator" />';
             break;
+
+        case 'core/group':
+        case 'core/columns':
+        case 'core/column':
+        case 'core/buttons':
+        case 'core/navigation':
+        case 'core/navigation-link':
+        case 'core/site-logo':
+        case 'core/site-title':
+        case 'core/search':
+        case 'woocommerce/mini-cart':
+        case 'woocommerce/customer-account':
+        case 'jankx/svg-icon':
+            // fall through to generic renderer below
+            $inner = null;
+            break;
+
+        default:
+            $inner = null;
+            break;
+    }
+
+    if ($inner === null) {
+        $block_name = $name;
+        $attrs = $att;
+        if ($block_name === '' ) {
+            $inner = '';
+        } elseif (function_exists('render_block')) {
+            $inner = render_block([
+                'blockName' => $block_name,
+                'attrs' => $attrs,
+                'innerBlocks' => $inner_blocks,
+                'innerHTML' => '',
+                'innerContent' => [],
+            ]);
+        } else {
+            $inner = '';
+        }
+        return '<div class="gb-core-block-wrapper gb-core-block-wrapper--generic">' . $inner . '</div>';
     }
 
     return '<div class="gb-core-block-wrapper">' . $inner . '</div>';
@@ -367,8 +419,12 @@ $drill_details_html = $is_drilldown ? $render_drill_details() : '';
 /* -------------------------------------------------------------------------
  * Root + horizontal header.
  * ---------------------------------------------------------------------- */
+$anchor_id = isset($anchor) ? trim((string) $anchor) : '';
+$extra_class = isset($extra_class) ? trim((string) $extra_class) : '';
+
 $root_classes = 'wp-block-jankx-polymorphic-menu poly-frontend poly-frontend--' . $orientation
-    . ($sticky ? ' poly-frontend--sticky' : '');
+    . ($sticky ? ' poly-frontend--sticky' : '')
+    . ($extra_class !== '' ? ' ' . $extra_class : '');
 
 $root_attrs = 'class="' . esc_attr($root_classes) . '"'
     . ' data-poly-menu'
@@ -383,18 +439,38 @@ $has_panel_items = array_filter($items, static fn ($it) => ($it['submenuType'] ?
 $header_style = $max_width > 0
     ? ' style="max-width:' . $max_width . 'px;margin-inline:auto;"'
     : '';
+$container_style = $header_style;
 
 $login_url = function_exists('wp_login_url') ? wp_login_url() : '#';
 
-$horizontal = '<header class="poly-site-header"' . $header_style . '>'
-    . '<a href="' . esc_url(home_url('/')) . '" class="poly-brand-lockup">'
-    . '<span class="poly-brand-cube">' . $svg('box', 18) . '</span>'
-    . '<span class="poly-brand-wordmark">'
-    . ($brand_logo !== ''
-        ? '<img src="' . esc_url($brand_logo) . '" alt="' . esc_attr($brand) . '" style="height:28px;width:auto" />'
-        : esc_html($brand))
-    . '</span>'
-    . '</a>'
+$brand_markup = '';
+if ($show_brand) {
+    $brand_inner = '';
+    if ($brand_mode === 'site-title') {
+        $brand_inner = function_exists('get_bloginfo') ? esc_html(get_bloginfo('name')) : esc_html($brand);
+    } elseif ($brand_mode === 'logo' && function_exists('has_custom_logo') && has_custom_logo()) {
+        $brand_inner = get_custom_logo();
+    } elseif ($brand_logo !== '') {
+        $brand_inner = '<img src="' . esc_url($brand_logo) . '" alt="' . esc_attr($brand) . '" style="height:32px;width:auto" />';
+    } else {
+        $brand_inner = '<span class="poly-brand-cube">' . $svg('box', 18) . '</span><span class="poly-brand-wordmark">' . esc_html($brand) . '</span>';
+    }
+    $brand_markup = '<a href="' . esc_url($brand_url) . '" class="poly-brand-lockup poly-brand-lockup--' . esc_attr($brand_mode) . '">' . $brand_inner . '</a>';
+}
+
+$search_markup = '';
+if ($layout_mode === 'header' && $show_search) {
+    $search_markup = '<form role="search" method="get" action="' . esc_url(home_url('/')) . '" class="poly-header-search">'
+        . '<label class="screen-reader-text">' . esc_html($search_placeholder) . '</label>'
+        . '<div class="poly-header-search__inside">'
+        . '<input class="poly-header-search__input" type="search" name="s" placeholder="' . esc_attr($search_placeholder) . '" required />'
+        . '<button class="poly-header-search__button" type="submit" aria-label="Tìm">' . $svg('search', 18) . '</button>'
+        . '</div></form>';
+}
+
+$horizontal = '<header class="poly-site-header poly-site-header--' . esc_attr($layout_mode) . '">'
+    . '<div class="poly-header-container"' . $container_style . '>'
+    . $brand_markup
     . '<nav class="poly-primary-nav" style="gap:' . $gap_px . 'px">';
 
 foreach ($items as $item) {
@@ -423,16 +499,56 @@ foreach ($items as $item) {
     $horizontal .= '</div>';
 }
 
-$horizontal .= '</nav>'
-    . '<div class="poly-header-actions">'
-    . '<a href="' . esc_url($login_url) . '" class="poly-login-link">' . $svg('user', 14) . '<span>Login</span></a>'
-    . '<a href="' . esc_url($cta_url) . '" class="poly-header-cta">' . $svg('rocket', 14)
-    . '<span>' . esc_html($cta_label) . '</span></a>'
-    . '<button type="button" class="poly-mobile-toggle-btn" data-action="toggle-compact"'
+$render_utility_actions = static function (array $actions) use ($svg, $login_url, $login_label): string {
+    $html = '';
+    foreach ($actions as $action) {
+        if (!is_array($action)) continue;
+        $type = (string) ($action['type'] ?? 'link');
+        $label = (string) ($action['label'] ?? '');
+        $url = (string) ($action['url'] ?? '#');
+        $iconSvg = (string) ($action['iconSvg'] ?? '');
+        if ($type === 'account') {
+            if (function_exists('do_blocks')) {
+                $html .= '<div class="poly-utility-action poly-utility-account">' . do_blocks('<!-- wp:woocommerce/customer-account {"displayStyle":"icon_only","iconStyle":"line"} /-->') . '</div>';
+            } else {
+                $html .= '<a href="' . esc_url($login_url) . '" class="poly-login-link">' . $svg('user', 14) . '<span>' . esc_html($label ?: $login_label) . '</span></a>';
+            }
+            continue;
+        }
+        if ($type === 'cart') {
+            if (function_exists('do_blocks')) {
+                $html .= '<div class="poly-utility-action poly-utility-cart">' . do_blocks('<!-- wp:woocommerce/mini-cart /-->') . '</div>';
+            }
+            continue;
+        }
+        if ($type === 'html') {
+            $html .= '<div class="poly-utility-action">' . (string) ($action['html'] ?? '') . '</div>';
+            continue;
+        }
+        $icon = $iconSvg !== '' ? $iconSvg : $svg('arrow-right', 16);
+        $html .= '<a href="' . esc_url($url) . '" class="poly-utility-action poly-utility-link" aria-label="' . esc_attr($label) . '">' . $icon . '</a>';
+    }
+    return $html;
+};
+
+$header_actions = '';
+$header_actions .= $render_utility_actions($utility_actions);
+if ($show_login && empty($utility_actions)) {
+    $header_actions .= '<a href="' . esc_url($login_url) . '" class="poly-login-link">' . $svg('user', 14) . '<span>' . esc_html($login_label) . '</span></a>';
+}
+if ($show_cta) {
+    $header_actions .= '<a href="' . esc_url($cta_url) . '" class="poly-header-cta">' . $svg('rocket', 14)
+        . '<span>' . esc_html($cta_label) . '</span></a>';
+}
+$header_actions .= '<button type="button" class="poly-mobile-toggle-btn" data-action="toggle-compact"'
     . ' aria-expanded="false" aria-label="Mở menu điều hướng">'
-    . '<span class="poly-toggle-open">' . $svg('menu', 17) . '<span>Mở Menu</span></span>'
-    . '<span class="poly-toggle-close">' . $svg('x', 17) . '<span>Đóng Menu</span></span>'
-    . '</button>'
+    . '<span class="poly-toggle-open">' . $svg('menu', 17) . '<span>' . esc_html($mobile_toggle_label) . '</span></span>'
+    . '<span class="poly-toggle-close">' . $svg('x', 17) . '<span>Đóng</span></span>'
+    . '</button>';
+
+$horizontal .= '</nav>'
+    . $search_markup
+    . '<div class="poly-header-actions">' . $header_actions . '</div>'
     . '</div>';
 
 // Mega panels anchor directly under the header bar (editor parity).
@@ -501,10 +617,11 @@ if ($orientation === 'vertical') {
     }
 
     $vertical .= '</nav>'
-        . '<div class="poly-vertical-footer">'
+        . (($show_cta) ? ('<div class="poly-vertical-footer">'
         . '<a href="' . esc_url($cta_url) . '" class="poly-header-cta" style="width:100%">'
         . $svg('rocket', 14) . '<span>' . esc_html($cta_label) . '</span></a>'
-        . '</div></aside>';
+        . '</div>') : '')
+        . '</aside>';
 }
 
 /* -------------------------------------------------------------------------

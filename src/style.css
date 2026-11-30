@@ -286,6 +286,22 @@
   border-bottom-right-radius: 10px;
 }
 
+/* Full mega menu spans the header container, not just its parent item. */
+.poly-header-container {
+  position: relative;
+}
+
+.poly-nav-item-wrap--mega {
+  position: static;
+}
+
+.poly-submenu--mega.anchor-item {
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: 100%;
+}
+
 .poly-submenu--half-mega.anchor-item {
   width: 640px;
 }
@@ -1015,6 +1031,21 @@ body.poly-menu-pushed.poly-menu-push-right {
   z-index: 60;
   box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
 }
+/* Full-header sticky background when scrolling */
+.site-mega-menu--full-header .poly-site-header.is-stuck {
+  background: linear-gradient(90deg, #fffdfb 0%, #fcfbf9 45%, #fff5f3 100%);
+  border-bottom: 1px solid var(--drouot-border, #e5e5e5);
+}
+.site-mega-menu--full-header .poly-header-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 14px var(--container-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
 
 /* Frontend tap targets on touch devices */
 @media (pointer: coarse) {
@@ -1037,6 +1068,27 @@ body.poly-menu-pushed.poly-menu-push-right {
 
 .poly-frontend .poly-compact-surface.is-open {
   display: block;
+}
+
+/* Full-header mobile: keep header height stable by overlaying compact menu */
+.site-mega-menu--full-header .poly-site-header {
+  position: relative;
+}
+.site-mega-menu--full-header .poly-compact-surface {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  max-height: calc(100vh - 88px);
+  overflow-y: auto;
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  box-shadow: 0 12px 30px rgba(0,0,0,.08);
+}
+@media (max-width:1023px){
+  .site-mega-menu--full-header .poly-site-header { min-height: 72px; }
 }
 
 .poly-compact-close-btn {

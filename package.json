@@ -4,7 +4,7 @@
     "private": true,
     "description": "Polymorphic Menu Builder Gutenberg block extension",
     "scripts": {
-        "build": "wp-scripts build",
+        "build": "wp-scripts build && node scripts/copy-block-metadata.js",
         "start": "wp-scripts start",
         "lint": "tsc --noEmit"
     },

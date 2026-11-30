@@ -34,27 +34,9 @@ export type CoreBlockType =
 
 export interface CoreBlockItem {
   id: string;
-  blockName: CoreBlockType;
-  attributes: {
-    title?: string;
-    description?: string;
-    url?: string;
-    badgeText?: string;
-    iconName?: string;
-    buttonLabel?: string;
-    buttonVariant?: 'primary' | 'outline';
-    placeholder?: string;
-    imageCaption?: string;
-    imageAspect?: '16:9' | '4:3' | '1:1';
-    imageTheme?: 'architecture' | 'analytics' | 'commerce' | 'editorial';
-    level?: 2 | 3 | 4;
-    highlightBox?: boolean;
-    postItems?: Array<{
-      title: string;
-      date: string;
-      category: string;
-    }>;
-  };
+  blockName: CoreBlockType | string;
+  attributes: Record<string, any>;
+  innerBlocks?: CoreBlockItem[];
 }
 
 export interface SubmenuColumn {
@@ -99,9 +81,15 @@ export interface GutenbergMenuSchema {
     menuTitle: string;
     brandName: string;
     brandLogo?: string;
+    brandUrl?: string;
+    showBrand?: boolean;
+    brandMode?: 'text' | 'site-title' | 'logo';
     verticalWidth: number;
     ctaLabel: string;
     ctaUrl: string;
+    showCta?: boolean;
+    showLogin?: boolean;
+    loginLabel?: string;
     orientation: MenuOrientation;
     verticalExpandMode: VerticalSubmenuExpand;
     stickyHeader: boolean;
@@ -109,6 +97,18 @@ export interface GutenbergMenuSchema {
     widescreenMaxWidth: number;
     surfaceTheme: 'light' | 'dark';
     gapPx: number;
+    mobileToggleLabel?: string;
+    layout?: 'menu' | 'header';
+    showSearch?: boolean;
+    searchPlaceholder?: string;
+    utilityActions?: Array<{
+      id: string;
+      type: 'wishlist' | 'account' | 'cart' | 'link' | 'html';
+      label?: string;
+      url?: string;
+      iconSvg?: string;
+      html?: string;
+    }>;
   };
   items: MenuItemNode[];
 }

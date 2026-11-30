@@ -1,0 +1,40 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "jankx/mega-menu-grid",
+    "version": "2.0.1",
+    "title": "Mega Menu Grid",
+    "category": "jankx",
+    "description": "Panel mega menu gồm các Menu Item/cột con.",
+    "textdomain": "jankx",
+    "editorScript": "file:./nested.js",
+    "editorStyle": "file:./editor.css",
+    "attributes": {
+        "panelType": {
+            "type": "string",
+            "default": "mega"
+        },
+        "columnsCount": {
+            "type": "number",
+            "default": 1
+        },
+        "layoutMode": {
+            "type": "string",
+            "default": "grid"
+        },
+        "widthPreset": {
+            "type": "string",
+            "default": "full"
+        },
+        "featuredNote": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "providesContext": {
+        "jankx/menuParent": "panelType"
+    },
+    "supports": {
+        "html": false
+    }
+}

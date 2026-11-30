@@ -1,161 +1,136 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "name": "jankx/polymorphic-menu",
-  "version": "1.0.1",
-  "title": "Polymorphic Menu Builder",
-  "category": "jankx",
-  "description": "Xây dựng menu điều hướng phẳng (mega, half-mega, dropdown, flyout) với drawer mobile và thanh sidebar dọc ngay trong editor.",
-  "keywords": [
-    "menu",
-    "navigation",
-    "mega menu",
-    "flyout",
-    "polymorphic"
-  ],
-  "textdomain": "jankx",
-  "editorScript": "file:./index.js",
-  "editorStyle": "file:./index.css",
-  "style": "file:./style-index.css",
-  "viewScript": "file:./view.js",
-  "attributes": {
-    "schema": {
-      "type": "object",
-      "default": {
-        "schemaVersion": "2.5.0-gutenberg",
-        "blockName": "core/navigation-polymorphic-builder",
-        "attributes": {
-          "menuTitle": "Primary Header Navigation",
-          "brandName": "Max Mega Menu",
-          "brandLogo": "",
-          "verticalWidth": 300,
-          "ctaLabel": "Get Pro",
-          "ctaUrl": "/pro",
-          "orientation": "horizontal",
-          "verticalExpandMode": "flyout-right",
-          "stickyHeader": true,
-          "mobileTransform": "push-in-left",
-          "widescreenMaxWidth": 1380,
-          "surfaceTheme": "light",
-          "gapPx": 28
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "jankx/polymorphic-menu",
+    "version": "2.0.1",
+    "title": "Polymorphic Menu Builder",
+    "category": "jankx",
+    "description": "Menu Builder dạng nested Gutenberg: Polymorphic Menu > Menu Wrapper > Menu Item > Mega Menu Grid / Dropdown Menu.",
+    "keywords": [
+        "menu",
+        "navigation",
+        "mega menu",
+        "builder",
+        "polymorphic"
+    ],
+    "textdomain": "jankx",
+    "editorScript": "file:./nested.js",
+    "editorStyle": "file:./editor.css",
+    "style": "file:./style-index.css",
+    "viewScript": "file:./view.js",
+    "attributes": {
+        "schema": {
+            "type": "object",
+            "default": {}
         },
-        "items": [
-          {
-            "id": "nav_features",
-            "label": "Features",
-            "url": "/features",
-            "submenuType": "mega",
-            "layoutMode": "grid",
-            "columnsCount": 2,
-            "widthPreset": "full",
-            "trigger": "hover",
-            "columns": [
-              {
-                "id": "col_f1",
-                "title": "BUILD",
-                "span": 1,
-                "blocks": [
-                  {
-                    "id": "b_101",
-                    "blockName": "core/heading",
-                    "attributes": {
-                      "title": "BUILD",
-                      "level": 4
-                    }
-                  },
-                  {
-                    "id": "b_102",
-                    "blockName": "core/navigation-link",
-                    "attributes": {
-                      "title": "Mega menus",
-                      "description": "Columns, rows and widgets",
-                      "url": "/features/mega-menus"
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "col_f2",
-                "title": "STYLE & MOBILE",
-                "span": 1,
-                "blocks": [
-                  {
-                    "id": "b_201",
-                    "blockName": "core/heading",
-                    "attributes": {
-                      "title": "STYLE & MOBILE",
-                      "level": 4
-                    }
-                  },
-                  {
-                    "id": "b_202",
-                    "blockName": "core/navigation-link",
-                    "attributes": {
-                      "title": "Theme editor",
-                      "description": "100+ styling settings",
-                      "url": "/features/theme-editor"
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "nav_documentation",
-            "label": "Documentation",
-            "url": "/documentation",
-            "submenuType": "dropdown",
-            "layoutMode": "list",
-            "columnsCount": 1,
-            "widthPreset": "auto",
-            "trigger": "hover",
-            "columns": [
-              {
-                "id": "col_s1",
-                "title": "GETTING STARTED",
-                "span": 1,
-                "blocks": [
-                  {
-                    "id": "b_s1",
-                    "blockName": "core/navigation-link",
-                    "attributes": {
-                      "title": "Installation & Setup Guide",
-                      "url": "/docs/install"
-                    }
-                  },
-                  {
-                    "id": "b_s2",
-                    "blockName": "core/navigation-link",
-                    "attributes": {
-                      "title": "Configuring Mobile Drawer",
-                      "url": "/docs/mobile"
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "nav_support",
-            "label": "Support",
-            "url": "/support",
-            "submenuType": "none",
-            "layoutMode": "list",
-            "columnsCount": 1,
-            "widthPreset": "auto",
-            "trigger": "hover",
-            "columns": []
-          }
+        "menuTitle": {
+            "type": "string",
+            "default": "Menu"
+        },
+        "brandName": {
+            "type": "string",
+            "default": "Menu"
+        },
+        "brandLogo": {
+            "type": "string",
+            "default": ""
+        },
+        "brandUrl": {
+            "type": "string",
+            "default": "/"
+        },
+        "brandMode": {
+            "type": "string",
+            "default": "site-title"
+        },
+        "showBrand": {
+            "type": "boolean",
+            "default": true
+        },
+        "showSearch": {
+            "type": "boolean",
+            "default": false
+        },
+        "searchPlaceholder": {
+            "type": "string",
+            "default": "Tìm kiếm..."
+        },
+        "layout": {
+            "type": "string",
+            "default": "header"
+        },
+        "orientation": {
+            "type": "string",
+            "default": "horizontal"
+        },
+        "verticalWidth": {
+            "type": "number",
+            "default": 300
+        },
+        "verticalExpandMode": {
+            "type": "string",
+            "default": "flyout-right"
+        },
+        "stickyHeader": {
+            "type": "boolean",
+            "default": true
+        },
+        "mobileTransform": {
+            "type": "string",
+            "default": "drawer-accordion"
+        },
+        "widescreenMaxWidth": {
+            "type": "number",
+            "default": 0
+        },
+        "surfaceTheme": {
+            "type": "string",
+            "default": "light"
+        },
+        "gapPx": {
+            "type": "number",
+            "default": 24
+        },
+        "mobileToggleLabel": {
+            "type": "string",
+            "default": "Danh mục"
+        },
+        "ctaLabel": {
+            "type": "string",
+            "default": "Liên hệ"
+        },
+        "ctaUrl": {
+            "type": "string",
+            "default": "#"
+        },
+        "showCta": {
+            "type": "boolean",
+            "default": false
+        },
+        "showLogin": {
+            "type": "boolean",
+            "default": false
+        },
+        "loginLabel": {
+            "type": "string",
+            "default": "Đăng nhập"
+        },
+        "utilityActions": {
+            "type": "array",
+            "default": []
+        }
+    },
+    "providesContext": {
+        "jankx/menuOrientation": "orientation",
+        "jankx/menuGap": "gapPx",
+        "jankx/menuTransform": "mobileTransform"
+    },
+    "supports": {
+        "html": false,
+        "anchor": true,
+        "align": [
+            "wide",
+            "full"
         ]
-      }
     }
-  },
-  "supports": {
-    "html": false,
-    "anchor": true,
-    "align": [
-      "wide",
-      "full"
-    ]
-  }
 }

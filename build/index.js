@@ -1,1 +1,1010 @@
-(()=>{"use strict";var e={564(){const e=window.wp.blocks,s=window.wp.element;var t=(0,s.forwardRef)(({icon:e,size:t=24,style:a,...i},l)=>{const n=e.props.style,c=n||a?{...n,...a}:void 0;return(0,s.cloneElement)(e,{width:t,height:t,...i,...c?{style:c}:{},ref:l})});const a=window.wp.primitives,i=window.ReactJSXRuntime;var l=(0,i.jsx)(a.SVG,{xmlns:"http://www.w3.org/2000/svg",viewBox:"0 0 24 24",style:{fill:"none"},stroke:"currentColor",strokeWidth:"1.5",children:(0,i.jsx)(a.Path,{d:"M5 12H19M5 18.25H19M5 5.75H19",vectorEffect:"non-scaling-stroke"})});const n=window.wp.blockEditor,c=window.React,r=JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"jankx/polymorphic-menu","version":"1.0.1","title":"Polymorphic Menu Builder","category":"jankx","description":"Xây dựng menu điều hướng phẳng (mega, half-mega, dropdown, flyout) với drawer mobile và thanh sidebar dọc ngay trong editor.","keywords":["menu","navigation","mega menu","flyout","polymorphic"],"textdomain":"jankx","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js","attributes":{"schema":{"type":"object","default":{"schemaVersion":"2.5.0-gutenberg","blockName":"core/navigation-polymorphic-builder","attributes":{"menuTitle":"Primary Header Navigation","brandName":"Max Mega Menu","brandLogo":"","verticalWidth":300,"ctaLabel":"Get Pro","ctaUrl":"/pro","orientation":"horizontal","verticalExpandMode":"flyout-right","stickyHeader":true,"mobileTransform":"push-in-left","widescreenMaxWidth":1380,"surfaceTheme":"light","gapPx":28},"items":[{"id":"nav_features","label":"Features","url":"/features","submenuType":"mega","layoutMode":"grid","columnsCount":2,"widthPreset":"full","trigger":"hover","columns":[{"id":"col_f1","title":"BUILD","span":1,"blocks":[{"id":"b_101","blockName":"core/heading","attributes":{"title":"BUILD","level":4}},{"id":"b_102","blockName":"core/navigation-link","attributes":{"title":"Mega menus","description":"Columns, rows and widgets","url":"/features/mega-menus"}}]},{"id":"col_f2","title":"STYLE & MOBILE","span":1,"blocks":[{"id":"b_201","blockName":"core/heading","attributes":{"title":"STYLE & MOBILE","level":4}},{"id":"b_202","blockName":"core/navigation-link","attributes":{"title":"Theme editor","description":"100+ styling settings","url":"/features/theme-editor"}}]}]},{"id":"nav_documentation","label":"Documentation","url":"/documentation","submenuType":"dropdown","layoutMode":"list","columnsCount":1,"widthPreset":"auto","trigger":"hover","columns":[{"id":"col_s1","title":"GETTING STARTED","span":1,"blocks":[{"id":"b_s1","blockName":"core/navigation-link","attributes":{"title":"Installation & Setup Guide","url":"/docs/install"}},{"id":"b_s2","blockName":"core/navigation-link","attributes":{"title":"Configuring Mobile Drawer","url":"/docs/mobile"}}]}]},{"id":"nav_support","label":"Support","url":"/support","submenuType":"none","layoutMode":"list","columnsCount":1,"widthPreset":"auto","trigger":"hover","columns":[]}]}}},"supports":{"html":false,"anchor":true,"align":["wide","full"]}}'),o=[{blockName:"core/navigation-link",label:"Navigation Link",category:"Navigation",summary:"Mục điều hướng kèm tiêu đề phụ và đường dẫn URL."},{blockName:"core/heading",label:"Heading",category:"Text",summary:"Tiêu đề phân nhóm cho cột Mega Menu hoặc danh sách."},{blockName:"core/paragraph",label:"Paragraph",category:"Text",summary:"Đoạn văn mô tả ngắn giải thích nội dung phân khu."},{blockName:"core/image",label:"Featured Media Card",category:"Media",summary:"Khối hình ảnh minh họa kèm chú thích trực quan."},{blockName:"core/buttons",label:"Call to Action Button",category:"Design",summary:"Nút hành động điều hướng chính hoặc phụ trong Submenu."},{blockName:"core/latest-posts",label:"Latest Posts",category:"Widgets",summary:"Danh sách bài viết mới tự động lấy từ CMS."},{blockName:"core/search",label:"Search Input",category:"Widgets",summary:"Ô tìm kiếm nhanh nhúng trực tiếp vào Mega Menu."},{blockName:"core/separator",label:"Separator Line",category:"Design",summary:"Đường kẻ mảnh phân tách các nhóm block trong cùng cột."}];function d(e){const s=`blk_${Math.random().toString(36).slice(2,8)}`;switch(e){case"core/navigation-link":return{id:s,blockName:e,attributes:{title:"Tài liệu Kiến trúc API",description:"Chuẩn kết nối REST & GraphQL cho hệ thống đa kênh",url:"/docs/api-architecture",badgeText:"Mới"}};case"core/heading":return{id:s,blockName:e,attributes:{title:"BUILD & ARCHITECTURE",level:4}};case"core/paragraph":return{id:s,blockName:e,attributes:{description:"Mọi tính năng trong bản miễn phí, cộng thêm menu dính, chia tab, menu dọc và tùy biến từng mục."}};case"core/image":return{id:s,blockName:e,attributes:{title:"Bản phát hành Studio Q4",imageCaption:"Trình dựng giao diện khối thời gian thực",imageAspect:"16:9",imageTheme:"architecture",url:"/releases/q4"}};case"core/buttons":return{id:s,blockName:e,attributes:{buttonLabel:"Compare Free and Pro",buttonVariant:"primary",url:"/compare"}};case"core/latest-posts":return{id:s,blockName:e,attributes:{title:"Bài viết biên tập mới",postItems:[{title:"Tối ưu JSON Schema cho Block Editor",date:"12 Th10, 2026",category:"Kỹ thuật"},{title:"Thiết kế hệ thống Mega Menu đa thiết bị",date:"08 Th10, 2026",category:"Giao diện"}]}};case"core/search":return{id:s,blockName:e,attributes:{placeholder:"Tìm nhanh tài liệu, block, hướng dẫn..."}};case"core/separator":return{id:s,blockName:e,attributes:{}}}}const h=r.attributes.schema.default,m=e=>{const s=(e=>e.replace(/^([A-Z])|[\s-_]+(\w)/g,(e,s,t)=>t?t.toUpperCase():s.toLowerCase()))(e);return s.charAt(0).toUpperCase()+s.slice(1)},u=(...e)=>e.filter((e,s,t)=>Boolean(e)&&""!==e.trim()&&t.indexOf(e)===s).join(" ").trim(),p=e=>{for(const s in e)if(s.startsWith("aria-")||"role"===s||"title"===s)return!0};var b={xmlns:"http://www.w3.org/2000/svg",width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round"};const g=(0,c.forwardRef)(({color:e="currentColor",size:s=24,strokeWidth:t=2,absoluteStrokeWidth:a,className:i="",children:l,iconNode:n,...r},o)=>(0,c.createElement)("svg",{ref:o,...b,width:s,height:s,stroke:e,strokeWidth:a?24*Number(t)/Number(s):t,className:u("lucide",i),...!l&&!p(r)&&{"aria-hidden":"true"},...r},[...n.map(([e,s])=>(0,c.createElement)(e,s)),...Array.isArray(l)?l:[l]])),x=(e,s)=>{const t=(0,c.forwardRef)(({className:t,...a},i)=>{return(0,c.createElement)(g,{ref:i,iconNode:s,className:u(`lucide-${l=m(e),l.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase()}`,`lucide-${e}`,t),...a});var l});return t.displayName=m(e),t},y=x("chart-column",[["path",{d:"M3 3v16a2 2 0 0 0 2 2h16",key:"c24i48"}],["path",{d:"M18 17V9",key:"2bz60n"}],["path",{d:"M13 17V5",key:"1frdt8"}],["path",{d:"M8 17v-3",key:"17ska0"}]]),j=x("globe",[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20",key:"13o1zl"}],["path",{d:"M2 12h20",key:"9i4pu4"}]]),k=x("book-open",[["path",{d:"M12 7v14",key:"1akyts"}],["path",{d:"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z",key:"ruj8y"}]]),N=x("layers",[["path",{d:"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z",key:"zw3jo"}],["path",{d:"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12",key:"1wduqc"}],["path",{d:"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",key:"kqbvx6"}]]),v=x("arrow-right",[["path",{d:"M5 12h14",key:"1ays0h"}],["path",{d:"m12 5 7 7-7 7",key:"xquz4c"}]]),f=x("search",[["path",{d:"m21 21-4.34-4.34",key:"14j7rj"}],["circle",{cx:"11",cy:"11",r:"8",key:"4ej97u"}]]),M=x("file-text",[["path",{d:"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",key:"1rqfz7"}],["path",{d:"M14 2v4a2 2 0 0 0 2 2h4",key:"tnqrlb"}],["path",{d:"M10 9H8",key:"b1mrlr"}],["path",{d:"M16 13H8",key:"t4e002"}],["path",{d:"M16 17H8",key:"z1uh3a"}]]),w=x("chevron-up",[["path",{d:"m18 15-6-6-6 6",key:"153udz"}]]),C=x("chevron-down",[["path",{d:"m6 9 6 6 6-6",key:"qrunsl"}]]),T=x("trash-2",[["path",{d:"M10 11v6",key:"nco0om"}],["path",{d:"M14 11v6",key:"outv1u"}],["path",{d:"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6",key:"miytrc"}],["path",{d:"M3 6h18",key:"d0wm0j"}],["path",{d:"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",key:"e791ji"}]]),S=(0,c.memo)(({block:e,isSelected:s=!1,isEditorMode:t=!0,onSelect:a,onDelete:l,onMoveUp:n,onMoveDown:c})=>{const{blockName:r,attributes:o}=e,d=e=>{switch(e){case"analytics":return(0,i.jsxs)("div",{className:"media-artwork media-artwork--analytics",children:[(0,i.jsx)(y,{size:26,strokeWidth:1.6}),(0,i.jsx)("span",{children:"Analytics Matrix · 2026"})]});case"commerce":return(0,i.jsxs)("div",{className:"media-artwork media-artwork--commerce",children:[(0,i.jsx)(j,{size:26,strokeWidth:1.6}),(0,i.jsx)("span",{children:"Global Commerce Mesh"})]});case"editorial":return(0,i.jsxs)("div",{className:"media-artwork media-artwork--editorial",children:[(0,i.jsx)(k,{size:26,strokeWidth:1.6}),(0,i.jsx)("span",{children:"Editorial System"})]});default:return(0,i.jsxs)("div",{className:"media-artwork media-artwork--architecture",children:[(0,i.jsx)(N,{size:26,strokeWidth:1.6}),(0,i.jsx)("span",{children:"Block Architecture Studio"})]})}};return(0,i.jsxs)("div",{className:`gb-core-block-wrapper ${s?"is-selected":""} ${t?"is-editable":""}`,onClick:a,children:[t&&s&&(0,i.jsxs)("div",{className:"gb-block-floating-toolbar",onClick:e=>e.stopPropagation(),children:[(0,i.jsx)("span",{className:"gb-toolbar-tag",children:r}),(0,i.jsxs)("div",{className:"gb-toolbar-actions",children:[(0,i.jsx)("button",{type:"button",title:"Di chuyển lên",onClick:n,className:"gb-toolbar-btn",children:(0,i.jsx)(w,{size:13})}),(0,i.jsx)("button",{type:"button",title:"Di chuyển xuống",onClick:c,className:"gb-toolbar-btn",children:(0,i.jsx)(C,{size:13})}),(0,i.jsx)("button",{type:"button",title:"Xóa khối",onClick:l,className:"gb-toolbar-btn gb-toolbar-btn--danger",children:(0,i.jsx)(T,{size:13})})]})]}),(()=>{switch(r){case"core/heading":return(0,i.jsx)("div",{className:"gb-block-heading",children:(0,i.jsx)("h4",{className:"gb-heading-text "+(3===o.level?"gb-heading-text--lg":""),children:o.title||"TIÊU ĐỀ NHÓM"})});case"core/navigation-link":return(0,i.jsxs)("a",{href:o.url||"#",onClick:e=>e.preventDefault(),className:"gb-block-nav-link",children:[(0,i.jsxs)("div",{className:"gb-nav-link-top",children:[(0,i.jsx)("span",{className:"gb-nav-link-title",children:o.title||"Mục điều hướng"}),o.badgeText&&(0,i.jsx)("span",{className:"gb-nav-link-pro-tag",children:o.badgeText}),!o.description&&!o.badgeText&&(0,i.jsx)(v,{size:13,className:"gb-nav-link-arrow"})]}),o.description&&(0,i.jsx)("p",{className:"gb-nav-link-desc",children:o.description})]});case"core/paragraph":return(0,i.jsx)("p",{className:"gb-block-paragraph",children:o.description||"Nội dung văn bản mô tả trong khối Gutenberg."});case"core/image":return(0,i.jsxs)("div",{className:"gb-block-image",children:[(0,i.jsx)("div",{className:`gb-image-frame aspect-${(o.imageAspect||"16:9").replace(":","-")}}}`,children:d(o.imageTheme)}),(0,i.jsxs)("div",{className:"gb-image-body",children:[(0,i.jsx)("div",{className:"gb-image-title",children:o.title||"Tiêu điểm"}),o.imageCaption&&(0,i.jsx)("p",{className:"gb-image-caption",children:o.imageCaption})]})]});case"core/buttons":return(0,i.jsx)("div",{className:"gb-block-buttons",children:(0,i.jsx)("button",{type:"button",className:"gb-cta-btn "+("outline"===o.buttonVariant?"gb-cta-btn--outline":"gb-cta-btn--primary"),children:(0,i.jsx)("span",{children:o.buttonLabel||"Tìm hiểu thêm"})})});case"core/search":return(0,i.jsxs)("div",{className:"gb-block-search",children:[(0,i.jsx)(f,{size:14,className:"gb-search-icon"}),(0,i.jsx)("input",{type:"text",readOnly:t,placeholder:o.placeholder||"Tìm kiếm...",className:"gb-search-input"})]});case"core/latest-posts":return(0,i.jsxs)("div",{className:"gb-block-posts",children:[o.title&&(0,i.jsx)("div",{className:"gb-posts-header",children:o.title}),(0,i.jsx)("ul",{className:"gb-posts-list",children:(o.postItems||[]).map((e,s)=>(0,i.jsxs)("li",{className:"gb-post-item",children:[(0,i.jsxs)("div",{className:"gb-post-title",children:[(0,i.jsx)(M,{size:13,className:"gb-post-icon"}),(0,i.jsx)("span",{children:e.title})]}),(0,i.jsxs)("div",{className:"gb-post-meta",children:[(0,i.jsx)("span",{children:e.category}),(0,i.jsx)("span",{"aria-hidden":"true",children:"·"}),(0,i.jsx)("span",{className:"tabular-nums",children:e.date})]})]},s))})]});case"core/separator":return(0,i.jsx)("hr",{className:"gb-block-separator"});default:return null}})()]})}),z=x("chevron-right",[["path",{d:"m9 18 6-6-6-6",key:"mthhwq"}]]),L=x("plus",[["path",{d:"M5 12h14",key:"1ays0h"}],["path",{d:"M12 5v14",key:"s699le"}]]),I=x("chevron-left",[["path",{d:"m15 18-6-6 6-6",key:"1wnfg3"}]]),P=x("box",[["path",{d:"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z",key:"hh9hay"}],["path",{d:"m3.3 7 8.7 5 8.7-5",key:"g66t2b"}],["path",{d:"M12 22V12",key:"d0xqtd"}]]),B=x("x",[["path",{d:"M18 6 6 18",key:"1bl5f8"}],["path",{d:"m6 6 12 12",key:"d8bk6v"}]]),H=x("rocket",[["path",{d:"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z",key:"m3kijz"}],["path",{d:"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z",key:"1fmvmk"}],["path",{d:"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0",key:"1f8sc4"}],["path",{d:"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5",key:"qeys4"}]]),A=x("panels-top-left",[["rect",{width:"18",height:"18",x:"3",y:"3",rx:"2",key:"afitv7"}],["path",{d:"M3 9h18",key:"1pudct"}],["path",{d:"M9 21V9",key:"1oto5p"}]]),E=x("panel-left",[["rect",{width:"18",height:"18",x:"3",y:"3",rx:"2",key:"afitv7"}],["path",{d:"M9 3v18",key:"fh3hqa"}]]),D=x("user",[["path",{d:"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2",key:"975kel"}],["circle",{cx:"12",cy:"7",r:"4",key:"17ys0d"}]]),V=x("menu",[["path",{d:"M4 5h16",key:"1tepv9"}],["path",{d:"M4 12h16",key:"1lakjw"}],["path",{d:"M4 19h16",key:"1djgab"}]]),$=({schema:e,viewport:s,isEditorComposeMode:t,selectedItemId:a,selectedColumnId:l,selectedBlockId:n,onSelectItem:r,onSelectColumn:o,onSelectBlock:h,onUpdateSchema:m})=>{const[u,p]=(0,c.useState)(e.items[0]?.id||null),[b,g]=(0,c.useState)(null),[x,y]=(0,c.useState)(!0),[j,k]=(0,c.useState)(null),N=t&&a||u,v=e.items.find(e=>e.id===N),f="tablet"===s||"mobile"===s,M="vertical"===e.attributes.orientation&&!f,w=(s,t,a)=>{const i=e.items.map(e=>e.id!==s?e:{...e,columns:e.columns.map(e=>e.id!==t?e:{...e,blocks:e.blocks.filter(e=>e.id!==a)})});m({...e,items:i})},T=(s,t,a,i)=>{const l=e.items.map(e=>e.id!==s?e:{...e,columns:e.columns.map(e=>{if(e.id!==t)return e;const s=e.blocks.findIndex(e=>e.id===a);if(-1===s)return e;const l="up"===i?s-1:s+1;if(l<0||l>=e.blocks.length)return e;const n=[...e.blocks],[c]=n.splice(s,1);return n.splice(l,0,c),{...e,blocks:n}})});m({...e,items:l})},$=()=>{const s={id:`nav_${Math.random().toString(36).slice(2,7)}`,label:"New Item",url:"/new-section",submenuType:"dropdown",layoutMode:"list",columnsCount:1,widthPreset:"auto",trigger:"hover",columns:[{id:`col_${Math.random().toString(36).slice(2,7)}`,title:"LINKS",span:1,blocks:[d("core/navigation-link")]}]};m({...e,items:[...e.items,s]}),r(s.id),p(s.id)},O=(s,c)=>{if("none"===s.submenuType)return null;if("flyout"===s.submenuType){const e=s.flyoutItems||[],a=e.find(e=>e.id===b)||e[0];return(0,i.jsx)("div",{className:`poly-submenu poly-submenu--flyout anchor-${c}`,children:(0,i.jsxs)("div",{className:"poly-flyout-shell",children:[(0,i.jsxs)("div",{className:"poly-flyout-primary",children:[(0,i.jsx)("div",{className:"poly-flyout-kicker",children:"Nhánh điều hướng đa tầng"}),e.map(e=>(0,i.jsxs)("div",{onMouseEnter:()=>g(e.id),onClick:s=>{s.stopPropagation(),g(e.id)},className:"poly-flyout-row "+(a?.id===e.id?"is-active":""),children:[(0,i.jsxs)("div",{className:"poly-flyout-row-text",children:[(0,i.jsx)("span",{className:"poly-flyout-row-label",children:e.label}),e.description&&(0,i.jsx)("span",{className:"poly-flyout-row-desc",children:e.description})]}),(0,i.jsx)(z,{size:15})]},e.id))]}),a&&(0,i.jsxs)("div",{className:"poly-flyout-secondary",children:[(0,i.jsx)("div",{className:"poly-flyout-kicker",children:a.label}),(0,i.jsx)("ul",{className:"poly-flyout-sublist",children:(a.children||[]).map(e=>(0,i.jsx)("li",{children:(0,i.jsxs)("a",{href:e.url,onClick:e=>e.preventDefault(),className:"poly-flyout-sublink",children:[(0,i.jsx)("span",{children:e.label}),e.meta&&(0,i.jsx)("span",{className:"poly-flyout-meta",children:e.meta})]})},e.id))}),s.columns[0]&&s.columns[0].blocks.length>0&&(0,i.jsx)("div",{className:"poly-flyout-embedded-blocks",children:s.columns[0].blocks.map(e=>(0,i.jsx)(S,{block:e,isEditorMode:t,isSelected:n===e.id,onSelect:t=>{t.stopPropagation(),h(s.id,s.columns[0].id,e.id)},onDelete:()=>w(s.id,s.columns[0].id,e.id),onMoveUp:()=>T(s.id,s.columns[0].id,e.id,"up"),onMoveDown:()=>T(s.id,s.columns[0].id,e.id,"down")},e.id))})]})]})})}const r="mega"===s.submenuType?"poly-submenu--mega":"half-mega"===s.submenuType?"poly-submenu--half-mega":"poly-submenu--dropdown";return(0,i.jsxs)("div",{className:`poly-submenu ${r} anchor-${c} layout-${s.layoutMode}`,onClick:e=>e.stopPropagation(),children:[(0,i.jsx)("div",{className:"poly-submenu-grid",style:{gridTemplateColumns:"dropdown"===s.submenuType||"list"===s.layoutMode?"1fr":`repeat(${s.columns.length}, minmax(0, 1fr))`},children:s.columns.map(c=>{const r=t&&a===s.id&&l===c.id;return(0,i.jsxs)("div",{onClick:e=>{e.stopPropagation(),o(s.id,c.id)},className:`poly-submenu-column ${c.isHighlightedCard?"is-promo-card":""} ${r?"is-col-selected":""}`,children:[t&&(0,i.jsxs)("div",{className:"poly-col-editor-bar",children:[(0,i.jsx)("input",{type:"text",value:c.title,onChange:t=>{const a=e.items.map(e=>e.id!==s.id?e:{...e,columns:e.columns.map(e=>e.id===c.id?{...e,title:t.target.value}:e)});m({...e,items:a})},className:"poly-col-title-input"}),(0,i.jsxs)("span",{className:"poly-col-count tabular-nums",children:[c.blocks.length," blk"]})]}),(0,i.jsx)("div",{className:"poly-column-blocks",children:c.blocks.map(e=>(0,i.jsx)(S,{block:e,isEditorMode:t,isSelected:n===e.id,onSelect:t=>{t.stopPropagation(),h(s.id,c.id,e.id)},onDelete:()=>w(s.id,c.id,e.id),onMoveUp:()=>T(s.id,c.id,e.id,"up"),onMoveDown:()=>T(s.id,c.id,e.id,"down")},e.id))}),t&&(0,i.jsxs)("button",{type:"button",onClick:t=>{t.stopPropagation(),((s,t,a="core/navigation-link")=>{const i=d(a),l=e.items.map(e=>e.id!==s?e:{...e,columns:e.columns.map(e=>e.id===t?{...e,blocks:[...e.blocks,i]}:e)});m({...e,items:l}),h(s,t,i.id)})(s.id,c.id,"core/navigation-link")},className:"poly-quick-append-btn",children:[(0,i.jsx)(L,{size:13}),(0,i.jsx)("span",{children:"Thêm Block"})]})]},c.id)})}),s.featuredNote&&(0,i.jsxs)("div",{className:"poly-submenu-footer",children:[(0,i.jsx)("span",{className:"poly-submenu-footer-note",children:s.featuredNote}),(0,i.jsxs)("span",{className:"poly-submenu-footer-meta",children:[s.submenuType.toUpperCase()," · ",s.columns.length," cột"]})]})]})},U=()=>{const s=e.attributes.mobileTransform;return"slide-drilldown"===s&&j?(0,i.jsxs)("div",{className:"poly-drill-detail",children:[(0,i.jsxs)("button",{type:"button",className:"poly-drill-back",onClick:()=>k(null),children:[(0,i.jsx)(I,{size:16}),(0,i.jsx)("span",{children:"Quay lại Menu chính"})]}),(0,i.jsx)("h3",{className:"poly-drill-title",children:j.label}),(0,i.jsx)("div",{className:"poly-compact-columns",children:j.columns.map(e=>(0,i.jsxs)("div",{className:"poly-compact-col-box "+(e.isHighlightedCard?"is-promo-card":""),children:[(0,i.jsx)("div",{className:"poly-compact-col-label",children:e.title}),e.blocks.map(s=>(0,i.jsx)(S,{block:s,isEditorMode:t,isSelected:n===s.id,onSelect:t=>{t.stopPropagation(),h(j.id,e.id,s.id)},onDelete:()=>w(j.id,e.id,s.id),onMoveUp:()=>T(j.id,e.id,s.id,"up"),onMoveDown:()=>T(j.id,e.id,s.id,"down")},s.id))]},e.id))})]}):(0,i.jsx)("div",{className:"poly-accordion-list",children:e.items.map(e=>{const a=N===e.id;return(0,i.jsxs)("div",{className:"poly-accordion-item "+(a?"is-open":""),children:[(0,i.jsxs)("button",{type:"button",className:"poly-accordion-trigger",onClick:()=>{r(e.id),"slide-drilldown"===s&&"none"!==e.submenuType?k(e):p(a?null:e.id)},children:[(0,i.jsxs)("div",{className:"poly-accordion-trigger-left",children:[(0,i.jsx)("span",{className:"poly-accordion-title",children:e.label}),"none"!==e.submenuType&&(0,i.jsx)("span",{className:"poly-accordion-meta",children:e.submenuType})]}),"none"!==e.submenuType&&(0,i.jsx)(C,{size:16,className:"poly-accordion-chevron "+(a?"is-rotated":"")})]}),a&&"slide-drilldown"!==s&&"none"!==e.submenuType&&(0,i.jsx)("div",{className:"poly-accordion-body",children:e.columns.map(s=>(0,i.jsxs)("div",{className:"poly-compact-col-box "+(s.isHighlightedCard?"is-promo-card":""),children:[(0,i.jsx)("div",{className:"poly-compact-col-label",children:s.title}),s.blocks.map(a=>(0,i.jsx)(S,{block:a,isEditorMode:t,isSelected:n===a.id,onSelect:t=>{t.stopPropagation(),h(e.id,s.id,a.id)},onDelete:()=>w(e.id,s.id,a.id),onMoveUp:()=>T(e.id,s.id,a.id,"up"),onMoveDown:()=>T(e.id,s.id,a.id,"down")},a.id))]},s.id))})]},e.id)})})},q=f&&("push-in-left"===e.attributes.mobileTransform||"push-in-right"===e.attributes.mobileTransform),_="push-in-right"===e.attributes.mobileTransform?"right":"left";return(0,i.jsx)("div",{className:`poly-viewport-frame viewport-${s}`,children:(0,i.jsxs)("div",{className:`poly-device-stage ${q?"has-push-drawer":""} ${q&&x?`is-pushed-${_}`:""}`,style:{maxWidth:"widescreen"===s?`${e.attributes.widescreenMaxWidth}px`:"desktop"===s?"1140px":"tablet"===s?"768px":"420px"},children:[q&&(0,i.jsxs)("aside",{className:`poly-push-drawer poly-push-drawer--${_} ${x?"is-open":""}`,children:[(0,i.jsxs)("div",{className:"poly-push-drawer-header",children:[(0,i.jsxs)("div",{className:"poly-brand-lockup",children:[(0,i.jsx)("span",{className:"poly-brand-cube",children:(0,i.jsx)(P,{size:16})}),(0,i.jsx)("span",{className:"poly-brand-wordmark",children:e.attributes.brandLogo?(0,i.jsx)("img",{src:e.attributes.brandLogo,alt:e.attributes.brandName,style:{height:"24px",width:"auto"}}):e.attributes.brandName})]}),(0,i.jsx)("button",{type:"button",className:"poly-drawer-close-btn",onClick:()=>y(!1),"aria-label":"Đóng Push Menu",children:(0,i.jsx)(B,{size:16})})]}),(0,i.jsxs)("div",{className:"poly-push-drawer-tag",children:["Push-In Off-Canvas Menu (",_.toUpperCase(),")"]}),(0,i.jsx)("div",{className:"poly-push-drawer-body",children:U()}),(0,i.jsx)("div",{className:"poly-push-drawer-footer",children:(0,i.jsxs)("button",{type:"button",className:"poly-header-cta",style:{width:"100%"},children:[(0,i.jsx)(H,{size:14}),(0,i.jsx)("span",{children:e.attributes.ctaLabel})]})})]}),(0,i.jsxs)("div",{className:"poly-site-Content-push-wrapper",children:[(0,i.jsxs)("div",{className:"poly-canvas-quickbar",children:[(0,i.jsxs)("div",{className:"poly-quickbar-group",children:[(0,i.jsx)("span",{className:"poly-quickbar-label",children:"Hướng Menu:"}),(0,i.jsxs)("button",{type:"button",onClick:()=>m({...e,attributes:{...e.attributes,orientation:"horizontal"}}),className:"poly-quickbar-chip "+("horizontal"===e.attributes.orientation?"is-active":""),children:[(0,i.jsx)(A,{size:12}),(0,i.jsx)("span",{children:"Horizontal Bar"})]}),(0,i.jsxs)("button",{type:"button",onClick:()=>m({...e,attributes:{...e.attributes,orientation:"vertical"}}),className:"poly-quickbar-chip "+("vertical"===e.attributes.orientation?"is-active":""),children:[(0,i.jsx)(E,{size:12}),(0,i.jsx)("span",{children:"Vertical Sidebar"})]})]}),f&&(0,i.jsxs)("div",{className:"poly-quickbar-group",children:[(0,i.jsx)("span",{className:"poly-quickbar-label",children:"Hiệu ứng Mobile:"}),(0,i.jsx)("button",{type:"button",onClick:()=>{m({...e,attributes:{...e.attributes,mobileTransform:"push-in-left"}}),y(!0)},className:"poly-quickbar-chip "+("push-in-left"===e.attributes.mobileTransform?"is-active":""),children:"Push-In Trái"}),(0,i.jsx)("button",{type:"button",onClick:()=>{m({...e,attributes:{...e.attributes,mobileTransform:"push-in-right"}}),y(!0)},className:"poly-quickbar-chip "+("push-in-right"===e.attributes.mobileTransform?"is-active":""),children:"Push-In Phải"}),(0,i.jsx)("button",{type:"button",onClick:()=>{m({...e,attributes:{...e.attributes,mobileTransform:"drawer-accordion"}}),y(!0)},className:"poly-quickbar-chip "+("drawer-accordion"===e.attributes.mobileTransform?"is-active":""),children:"Accordion"})]})]}),M?(0,i.jsxs)("div",{className:"poly-vertical-workspace",style:{"--vertical-width":`${e.attributes.verticalWidth}px`},children:[(0,i.jsxs)("aside",{className:"poly-vertical-sidebar",children:[(0,i.jsxs)("div",{className:"poly-vertical-brand",children:[(0,i.jsx)("span",{className:"poly-brand-cube",children:(0,i.jsx)(P,{size:18})}),(0,i.jsx)("span",{className:"poly-brand-wordmark",children:e.attributes.brandLogo?(0,i.jsx)("img",{src:e.attributes.brandLogo,alt:e.attributes.brandName,style:{height:"28px",width:"auto"}}):e.attributes.brandName})]}),(0,i.jsxs)("div",{className:"poly-vertical-kicker",children:["VERTICAL NAVIGATION (",e.attributes.verticalExpandMode,")"]}),(0,i.jsxs)("nav",{className:"poly-vertical-nav",children:[e.items.map(s=>{const l=a===s.id,n=N===s.id,c="flyout-right"===e.attributes.verticalExpandMode;return(0,i.jsxs)("div",{className:`poly-vertical-item-wrap ${l?"is-selected":""} ${n?"is-expanded":""}`,onMouseEnter:()=>{"hover"!==s.trigger||t||p(s.id)},children:[(0,i.jsxs)("button",{type:"button",onClick:()=>{r(s.id),p(s.id)},className:"poly-vertical-link",children:[(0,i.jsxs)("div",{className:"poly-vertical-link-left",children:[(0,i.jsx)("span",{className:"poly-vertical-link-title",children:s.label}),(0,i.jsx)("span",{className:"poly-vertical-link-badge",children:s.submenuType})]}),"none"!==s.submenuType&&(c?(0,i.jsx)(z,{size:15}):(0,i.jsx)(C,{size:15,className:"poly-nav-chevron "+(n?"is-rotated":"")}))]}),n&&"none"!==s.submenuType&&(0,i.jsx)("div",{className:c?"poly-vertical-flyout-pane":"poly-vertical-accordion-pane",children:O(s,"vertical")})]},s.id)}),t&&(0,i.jsxs)("button",{type:"button",onClick:$,className:"poly-add-nav-item-btn",style:{marginTop:8,justifyContent:"center"},children:[(0,i.jsx)(L,{size:14}),(0,i.jsx)("span",{children:"Thêm mục Vertical"})]})]}),(0,i.jsx)("div",{className:"poly-vertical-footer",children:(0,i.jsxs)("button",{type:"button",className:"poly-header-cta",style:{width:"100%"},children:[(0,i.jsx)(H,{size:14}),(0,i.jsx)("span",{children:e.attributes.ctaLabel})]})})]}),(0,i.jsx)("div",{className:"poly-vertical-main-content",children:(0,i.jsxs)("section",{className:"poly-page-backdrop",style:{borderTop:"none"},children:[(0,i.jsxs)("div",{className:"poly-backdrop-meta",children:[(0,i.jsx)("span",{children:"Chế độ: VERTICAL MENU"}),(0,i.jsx)("span",{"aria-hidden":"true",children:"·"}),(0,i.jsxs)("span",{children:["Kiểu bung: ",e.attributes.verticalExpandMode]})]}),(0,i.jsx)("h2",{className:"poly-backdrop-headline",children:"Hệ thống Vertical Menu cho Sidebar, Tài liệu và Danh mục lớn."}),(0,i.jsx)("p",{className:"poly-backdrop-copy",children:"Hỗ trợ cả 2 chế độ: Bung ngang sang bên phải (Flyout Right Mega Panel) hoặc sổ dọc trực tiếp (Accordion Inline) ngay trong thanh Sidebar."})]})})]}):(0,i.jsxs)(i.Fragment,{children:[(0,i.jsxs)("header",{className:"poly-site-header",children:[(0,i.jsxs)("a",{href:"#top",onClick:e=>e.preventDefault(),className:"poly-brand-lockup",children:[(0,i.jsx)("span",{className:"poly-brand-cube",children:(0,i.jsx)(P,{size:18})}),(0,i.jsx)("span",{className:"poly-brand-wordmark",children:e.attributes.brandLogo?(0,i.jsx)("img",{src:e.attributes.brandLogo,alt:e.attributes.brandName,style:{height:"28px",width:"auto"}}):e.attributes.brandName})]}),!f&&(0,i.jsxs)("nav",{className:"poly-primary-nav",style:{gap:`${e.attributes.gapPx}px`},children:[e.items.map(e=>{const s=a===e.id,l=N===e.id,n="dropdown"===e.submenuType||"flyout"===e.submenuType||"half-mega"===e.submenuType;return(0,i.jsxs)("div",{className:`poly-nav-item-wrap ${s?"is-selected":""} ${l?"is-expanded":""}`,onMouseEnter:()=>{"hover"!==e.trigger||t||p(e.id)},children:[(0,i.jsxs)("button",{type:"button",onClick:()=>{r(e.id),p(l&&!t?null:e.id)},className:"poly-nav-link",children:[(0,i.jsx)("span",{children:e.label}),"none"!==e.submenuType&&(0,i.jsx)(C,{size:14,className:"poly-nav-chevron "+(l?"is-rotated":"")})]}),l&&n&&O(e,"item")]},e.id)}),t&&(0,i.jsxs)("button",{type:"button",onClick:$,title:"Thêm mục Menu mới",className:"poly-add-nav-item-btn",children:[(0,i.jsx)(L,{size:14}),(0,i.jsx)("span",{children:"Thêm mục"})]})]}),(0,i.jsx)("div",{className:"poly-header-actions",children:f?(0,i.jsxs)("button",{type:"button",onClick:()=>y(e=>!e),className:"poly-mobile-toggle-btn",children:[x?(0,i.jsx)(B,{size:17}):(0,i.jsx)(V,{size:17}),(0,i.jsx)("span",{children:x?"Đóng Menu":"Mở Menu"})]}):(0,i.jsxs)(i.Fragment,{children:[(0,i.jsxs)("a",{href:"#login",onClick:e=>e.preventDefault(),className:"poly-login-link",children:[(0,i.jsx)(D,{size:14}),(0,i.jsx)("span",{children:"Login"})]}),(0,i.jsxs)("button",{type:"button",className:"poly-header-cta",children:[(0,i.jsx)(H,{size:14}),(0,i.jsx)("span",{children:e.attributes.ctaLabel})]})]})}),!f&&v&&"mega"===v.submenuType&&O(v,"bar")]}),(0,i.jsxs)("div",{className:"poly-stage-body",children:[f&&!q&&x&&(0,i.jsxs)("div",{className:"poly-compact-surface",children:[(0,i.jsxs)("div",{className:"poly-drill-kicker",children:["Menu Di động (",e.attributes.mobileTransform,")"]}),U()]}),(0,i.jsxs)("section",{className:"poly-page-backdrop",children:[(0,i.jsxs)("div",{className:"poly-backdrop-meta",children:[(0,i.jsxs)("span",{children:["Khung nhìn: ",s.toUpperCase()]}),(0,i.jsx)("span",{"aria-hidden":"true",children:"·"}),(0,i.jsxs)("span",{children:["Orientation: ",e.attributes.orientation]}),(0,i.jsx)("span",{"aria-hidden":"true",children:"·"}),(0,i.jsxs)("span",{children:["Mobile Mode: ",e.attributes.mobileTransform]})]}),(0,i.jsx)("h2",{className:"poly-backdrop-headline",children:"Submenu bám sát trực tiếp bên dưới từng Menu Item & Hỗ trợ Push-In Menu."}),(0,i.jsx)("p",{className:"poly-backdrop-copy",children:"Khi chọn chế độ Tablet hoặc Mobile trên thanh công cụ phía trên, menu sẽ tự động chuyển sang cơ chế Push-In trượt từ bên ngoài vào và đẩy khung nội dung trang sang một bên."})]})]})]})]})]})})},O=x("layout-grid",[["rect",{width:"7",height:"7",x:"3",y:"3",rx:"1",key:"1g98yp"}],["rect",{width:"7",height:"7",x:"14",y:"3",rx:"1",key:"6d4xhi"}],["rect",{width:"7",height:"7",x:"14",y:"14",rx:"1",key:"nxv5o0"}],["rect",{width:"7",height:"7",x:"3",y:"14",rx:"1",key:"1bb6yr"}]]),U=x("list",[["path",{d:"M3 5h.01",key:"18ugdj"}],["path",{d:"M3 12h.01",key:"nlz23k"}],["path",{d:"M3 19h.01",key:"noohij"}],["path",{d:"M8 5h13",key:"1pao27"}],["path",{d:"M8 12h13",key:"1za7za"}],["path",{d:"M8 19h13",key:"m83p4d"}]]),q=x("columns-2",[["rect",{width:"18",height:"18",x:"3",y:"3",rx:"2",key:"afitv7"}],["path",{d:"M12 3v18",key:"108xh3"}]]),_=x("check",[["path",{d:"M20 6 9 17l-5-5",key:"1gmf2c"}]]),R=x("copy",[["rect",{width:"14",height:"14",x:"8",y:"8",rx:"2",ry:"2",key:"17jyea"}],["path",{d:"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2",key:"zix9uf"}]]),W=x("refresh-cw",[["path",{d:"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",key:"v9h5vc"}],["path",{d:"M21 3v5h-5",key:"1q7to0"}],["path",{d:"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16",key:"3uifl3"}],["path",{d:"M8 16H3v5",key:"1cv678"}]]),G=({schema:e,selectedItemId:s,selectedColumnId:t,selectedBlockId:a,onUpdateSchema:l,onSelectBlock:n})=>{const[r,h]=(0,c.useState)("item"),[m,u]=(0,c.useState)(""),[p,b]=(0,c.useState)(null),[g,x]=(0,c.useState)(!1),y=e.items.find(e=>e.id===s),j=y?.columns.find(e=>e.id===t),k=j?.blocks.find(e=>e.id===a),N=s=>{if(!y)return;const t=e.items.map(e=>{if(e.id!==y.id)return e;const t={...e,...s};if(s.columnsCount&&s.columnsCount!==e.columns.length){const a=[...e.columns];if(s.columnsCount>a.length)for(let e=a.length;e<s.columnsCount;e++)a.push({id:`col_${Math.random().toString(36).slice(2,7)}`,title:`COLUMN ${e+1}`,span:1,blocks:[d("core/navigation-link")]});else a.length=s.columnsCount;t.columns=a}return"flyout"!==s.submenuType||e.flyoutItems&&0!==e.flyoutItems.length||(t.flyoutItems=[{id:"fly_default_1",label:"Nhóm danh mục cấp 2",url:"/category-level-2",description:"Di chuột để mở nhánh cấp 3 bên phải",children:[{id:"fly_c1",label:"Mục con 2.1",url:"/c1",meta:"Core"},{id:"fly_c2",label:"Mục con 2.2",url:"/c2",meta:"API"}]}]),s.submenuType&&"none"!==s.submenuType&&0===t.columns.length&&(t.columns=[{id:`col_${Math.random().toString(36).slice(2,7)}`,title:"COLUMN 1",span:1,blocks:[d("core/navigation-link")]}]),t});l({...e,items:t})},v=s=>{if(!y||!j||!k)return;const t=e.items.map(e=>e.id!==y.id?e:{...e,columns:e.columns.map(e=>e.id!==j.id?e:{...e,blocks:e.blocks.map(e=>e.id===k.id?{...e,attributes:{...e.attributes,...s}}:e)})});l({...e,items:t})};return(0,i.jsxs)("aside",{className:"gb-inspector",children:[(0,i.jsxs)("div",{className:"gb-inspector-tabs",children:[(0,i.jsx)("button",{type:"button",className:"gb-inspector-tab "+("item"===r?"is-active":""),onClick:()=>h("item"),children:"Submenu"}),(0,i.jsx)("button",{type:"button",className:"gb-inspector-tab "+("block"===r?"is-active":""),onClick:()=>h("block"),children:"Core Block"}),(0,i.jsx)("button",{type:"button",className:"gb-inspector-tab "+("menu"===r?"is-active":""),onClick:()=>h("menu"),children:"Đa hình"}),(0,i.jsx)("button",{type:"button",className:"gb-inspector-tab "+("json"===r?"is-active":""),onClick:()=>{u(JSON.stringify(e,null,2)),b(null),h("json")},children:"JSON"})]}),(0,i.jsxs)("div",{className:"gb-inspector-body",children:["item"===r&&(0,i.jsx)(i.Fragment,{children:y?(0,i.jsxs)("div",{className:"gb-panel-stack",children:[(0,i.jsxs)("div",{className:"gb-panel-section",children:[(0,i.jsxs)("div",{className:"gb-panel-header",children:[(0,i.jsx)("span",{className:"gb-panel-title",children:"Định danh Mục Menu"}),(0,i.jsxs)("span",{className:"gb-panel-subtitle tabular-nums",children:["ID: ",y.id]})]}),(0,i.jsxs)("label",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Nhãn hiển thị (Label)"}),(0,i.jsx)("input",{type:"text",className:"gb-input",value:y.label,onChange:e=>N({label:e.target.value})})]}),(0,i.jsxs)("label",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Đường dẫn đích (URL)"}),(0,i.jsx)("input",{type:"text",className:"gb-input gb-input--mono",value:y.url,onChange:e=>N({url:e.target.value})})]})]}),(0,i.jsxs)("div",{className:"gb-panel-section",children:[(0,i.jsx)("div",{className:"gb-panel-header",children:(0,i.jsx)("span",{className:"gb-panel-title",children:"Kiểu Submenu (Neo dưới Menu Item)"})}),(0,i.jsx)("div",{className:"gb-submenu-type-grid",children:[{id:"mega",label:"Mega Menu",desc:"Toàn khung, nhiều cột"},{id:"half-mega",label:"Half Mega",desc:"Neo dưới item, 2-3 cột"},{id:"dropdown",label:"Dropdown",desc:"Neo thẳng dưới item"},{id:"flyout",label:"Flyout",desc:"Menu nhánh đa tầng"},{id:"none",label:"Liên kết đơn",desc:"Không có menu con"}].map(e=>(0,i.jsxs)("button",{type:"button",onClick:()=>N({submenuType:e.id,columnsCount:"mega"===e.id?4:"half-mega"===e.id?2:1}),className:"gb-type-card "+(y.submenuType===e.id?"is-active":""),children:[(0,i.jsx)("span",{className:"gb-type-card-title",children:e.label}),(0,i.jsx)("span",{className:"gb-type-card-desc",children:e.desc})]},e.id))})]}),"none"!==y.submenuType&&(0,i.jsxs)("div",{className:"gb-panel-section",children:[(0,i.jsx)("div",{className:"gb-panel-header",children:(0,i.jsx)("span",{className:"gb-panel-title",children:"Bố cục Lưới & Cột (Layout & Grid)"})}),(0,i.jsxs)("div",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Chế độ hiển thị nội dung"}),(0,i.jsx)("div",{className:"gb-segmented",children:[{id:"grid",label:"Grid Cột",icon:O},{id:"list",label:"Danh sách",icon:U},{id:"bento",label:"Bento",icon:q}].map(e=>{const s=e.icon;return(0,i.jsxs)("button",{type:"button",onClick:()=>N({layoutMode:e.id}),className:"gb-segmented-btn "+(y.layoutMode===e.id?"is-active":""),children:[(0,i.jsx)(s,{size:13}),(0,i.jsx)("span",{children:e.label})]},e.id)})})]}),("mega"===y.submenuType||"half-mega"===y.submenuType)&&(0,i.jsxs)("div",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Số cột chia lưới (Columns)"}),(0,i.jsx)("div",{className:"gb-segmented",children:[1,2,3,4].map(e=>(0,i.jsxs)("button",{type:"button",onClick:()=>N({columnsCount:e}),className:"gb-segmented-btn tabular-nums "+(y.columnsCount===e?"is-active":""),children:[e," cột"]},e))})]}),j&&(0,i.jsxs)("div",{className:"gb-field",children:[(0,i.jsxs)("span",{className:"gb-field-label",children:["Định dạng cột đang chọn (",j.title,")"]}),(0,i.jsxs)("button",{type:"button",onClick:()=>{if(!y||!j)return;const s=e.items.map(e=>e.id!==y.id?e:{...e,columns:e.columns.map(e=>e.id===j.id?{...e,isHighlightedCard:!e.isHighlightedCard}:e)});l({...e,items:s})},className:"gb-type-card "+(j.isHighlightedCard?"is-active":""),children:[(0,i.jsx)("span",{className:"gb-type-card-title",children:j.isHighlightedCard?"Đang bật khung Promo Highlight (Nền xanh nhạt)":"Bật khung Promo Highlight (Giống cột Free or Pro?)"}),(0,i.jsx)("span",{className:"gb-type-card-desc",children:"Tạo hộp nổi bật cho cột chứa Call-to-Action hoặc giới thiệu Pro."})]})]})]}),"none"!==y.submenuType&&(0,i.jsxs)("div",{className:"gb-panel-section",children:[(0,i.jsxs)("div",{className:"gb-panel-header",children:[(0,i.jsx)("span",{className:"gb-panel-title",children:"Nhúng Gutenberg Core Block"}),(0,i.jsxs)("span",{className:"gb-panel-subtitle",children:["Vào ",j?j.title:"Cột 1"]})]}),(0,i.jsx)("div",{className:"gb-block-inserter-grid",children:o.map(s=>(0,i.jsxs)("button",{type:"button",className:"gb-inserter-card",onClick:()=>(s=>{if(!y)return;const a=t||y.columns[0]?.id;if(!a)return;const i=d(s),c=e.items.map(e=>e.id!==y.id?e:{...e,columns:e.columns.map(e=>e.id===a?{...e,blocks:[...e.blocks,i]}:e)});l({...e,items:c}),n(y.id,a,i.id),h("block")})(s.blockName),children:[(0,i.jsxs)("div",{className:"gb-inserter-top",children:[(0,i.jsx)(L,{size:13}),(0,i.jsx)("span",{className:"gb-inserter-name",children:s.label})]}),(0,i.jsx)("span",{className:"gb-inserter-code",children:s.blockName})]},s.blockName))})]})]}):(0,i.jsx)("div",{className:"gb-empty-inspector",children:"Hãy chọn một mục trên thanh điều hướng để cấu hình kiểu Submenu và chia cột."})}),"block"===r&&(0,i.jsx)("div",{className:"gb-panel-stack",children:k?(0,i.jsxs)("div",{className:"gb-panel-section",children:[(0,i.jsxs)("div",{className:"gb-panel-header",children:[(0,i.jsx)("span",{className:"gb-panel-title",children:"Thuộc tính Khối (Block Inspector)"}),(0,i.jsx)("span",{className:"gb-panel-subtitle",children:k.blockName})]}),("core/navigation-link"===k.blockName||"core/heading"===k.blockName||"core/image"===k.blockName||"core/latest-posts"===k.blockName)&&(0,i.jsxs)("label",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Tiêu đề (Title)"}),(0,i.jsx)("input",{type:"text",className:"gb-input",value:k.attributes.title||"",onChange:e=>v({title:e.target.value})})]}),("core/navigation-link"===k.blockName||"core/paragraph"===k.blockName)&&(0,i.jsxs)("label",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Mô tả chi tiết (Description)"}),(0,i.jsx)("textarea",{rows:3,className:"gb-textarea",value:k.attributes.description||"",onChange:e=>v({description:e.target.value})})]}),("core/navigation-link"===k.blockName||"core/image"===k.blockName||"core/buttons"===k.blockName)&&(0,i.jsxs)("label",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Liên kết URL"}),(0,i.jsx)("input",{type:"text",className:"gb-input gb-input--mono",value:k.attributes.url||"",onChange:e=>v({url:e.target.value})})]}),"core/navigation-link"===k.blockName&&(0,i.jsxs)("label",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Nhãn phụ chú (VD: PRO, Mới, Hot)"}),(0,i.jsx)("input",{type:"text",className:"gb-input",placeholder:"VD: PRO, v2.4, Mới...",value:k.attributes.badgeText||"",onChange:e=>v({badgeText:e.target.value})})]}),"core/buttons"===k.blockName&&(0,i.jsxs)(i.Fragment,{children:[(0,i.jsxs)("label",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Nhãn nút bấm (Button Label)"}),(0,i.jsx)("input",{type:"text",className:"gb-input",value:k.attributes.buttonLabel||"",onChange:e=>v({buttonLabel:e.target.value})})]}),(0,i.jsxs)("div",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Kiểu nút (Style Variant)"}),(0,i.jsxs)("div",{className:"gb-segmented",children:[(0,i.jsx)("button",{type:"button",onClick:()=>v({buttonVariant:"primary"}),className:"gb-segmented-btn "+("outline"!==k.attributes.buttonVariant?"is-active":""),children:"Primary Blue"}),(0,i.jsx)("button",{type:"button",onClick:()=>v({buttonVariant:"outline"}),className:"gb-segmented-btn "+("outline"===k.attributes.buttonVariant?"is-active":""),children:"Outline Border"})]})]})]}),"core/search"===k.blockName&&(0,i.jsxs)("label",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Văn bản gợi ý (Placeholder)"}),(0,i.jsx)("input",{type:"text",className:"gb-input",value:k.attributes.placeholder||"",onChange:e=>v({placeholder:e.target.value})})]})]}):(0,i.jsx)("div",{className:"gb-empty-inspector",children:"Nhấp trực tiếp vào bất kỳ Core Block nào bên trong Submenu trên khung thiết kế để chỉnh sửa thuộc tính chi tiết."})}),"menu"===r&&(0,i.jsxs)("div",{className:"gb-panel-stack",children:[(0,i.jsxs)("div",{className:"gb-panel-section",children:[(0,i.jsx)("div",{className:"gb-panel-header",children:(0,i.jsx)("span",{className:"gb-panel-title",children:"Hướng Menu (Horizontal & Vertical)"})}),(0,i.jsx)("div",{className:"gb-segmented",children:[{id:"horizontal",label:"Horizontal Header"},{id:"vertical",label:"Vertical Sidebar"}].map(s=>(0,i.jsx)("button",{type:"button",onClick:()=>l({...e,attributes:{...e.attributes,orientation:s.id}}),className:"gb-segmented-btn "+(e.attributes.orientation===s.id?"is-active":""),children:s.label},s.id))}),"vertical"===e.attributes.orientation&&(0,i.jsxs)("div",{className:"gb-panel-section",children:[(0,i.jsx)("div",{className:"gb-panel-header",children:(0,i.jsx)("span",{className:"gb-panel-title",children:"Cách mở Submenu của Vertical Menu"})}),(0,i.jsxs)("div",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Chiều rộng thanh bên (px)"}),(0,i.jsx)("div",{className:"gb-segmented",children:[260,280,300,320,360,400].map(s=>(0,i.jsxs)("button",{type:"button",onClick:()=>l({...e,attributes:{...e.attributes,verticalWidth:s}}),className:"gb-segmented-btn tabular-nums "+(e.attributes.verticalWidth===s?"is-active":""),children:[s,"px"]},s))})]}),(0,i.jsxs)("select",{className:"gb-input",value:e.attributes.verticalExpandMode,onChange:s=>l({...e,attributes:{...e.attributes,verticalExpandMode:s.target.value}}),children:[(0,i.jsx)("option",{value:"flyout-right",children:"Bung ngang bên phải"}),(0,i.jsx)("option",{value:"accordion-inline",children:"Sổ dọc Accordion"})]})]})]}),(0,i.jsxs)("div",{className:"gb-panel-section",children:[(0,i.jsx)("div",{className:"gb-panel-header",children:(0,i.jsx)("span",{className:"gb-panel-title",children:"Chuyển đổi Mobile & Tablet (Push-in)"})}),(0,i.jsxs)("div",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Kiểu biến đổi trên Mobile / Tablet"}),(0,i.jsx)("div",{className:"gb-submenu-type-grid",children:[{id:"push-in-left",label:"Push-In từ Trái",desc:"Menu trượt từ mép trái và đẩy khung trang sang phải"},{id:"push-in-right",label:"Push-In từ Phải",desc:"Menu trượt từ mép phải và đẩy khung trang sang trái"},{id:"slide-drilldown",label:"Slide Drill-down",desc:"Chuyển cảnh ngang từng cấp menu con mượt mà"},{id:"drawer-accordion",label:"Accordion Drop",desc:"Sổ dọc ngay bên dưới thanh Header di động"}].map(s=>(0,i.jsxs)("button",{type:"button",onClick:()=>l({...e,attributes:{...e.attributes,mobileTransform:s.id}}),className:"gb-type-card "+(e.attributes.mobileTransform===s.id?"is-active":""),children:[(0,i.jsx)("span",{className:"gb-type-card-title",children:s.label}),(0,i.jsx)("span",{className:"gb-type-card-desc",children:s.desc})]},s.id))})]})]}),(0,i.jsxs)("div",{className:"gb-panel-section",children:[(0,i.jsx)("div",{className:"gb-panel-header",children:(0,i.jsx)("span",{className:"gb-panel-title",children:"Cấu hình Thương hiệu & CTA"})}),(0,i.jsxs)("label",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Tên Thương hiệu (Brand Wordmark)"}),(0,i.jsx)("input",{type:"text",className:"gb-input",value:e.attributes.brandName,onChange:s=>l({...e,attributes:{...e.attributes,brandName:s.target.value}})})]}),(0,i.jsxs)("label",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Logo Thương hiệu (URL)"}),(0,i.jsx)("input",{type:"text",className:"gb-input gb-input--mono",placeholder:"https://example.com/logo.png",value:e.attributes.brandLogo||"",onChange:s=>l({...e,attributes:{...e.attributes,brandLogo:s.target.value}})}),(0,i.jsx)("span",{className:"gb-field-hint",children:"Nhập URL hình ảnh logo thương hiệu. Bỏ trống để dùng text brandName."})]}),(0,i.jsxs)("label",{className:"gb-field",children:[(0,i.jsx)("span",{className:"gb-field-label",children:"Nút hành động chính (Primary Action)"}),(0,i.jsx)("input",{type:"text",className:"gb-input",value:e.attributes.ctaLabel,onChange:s=>l({...e,attributes:{...e.attributes,ctaLabel:s.target.value}})})]})]})]}),"json"===r&&(0,i.jsx)("div",{className:"gb-panel-stack",children:(0,i.jsxs)("div",{className:"gb-panel-section",children:[(0,i.jsxs)("div",{className:"gb-panel-header",children:[(0,i.jsx)("span",{className:"gb-panel-title",children:"Gutenberg Block JSON Schema"}),(0,i.jsxs)("button",{type:"button",onClick:()=>{navigator.clipboard.writeText(JSON.stringify(e,null,2)),x(!0),setTimeout(()=>x(!1),1800)},className:"gb-mini-action-btn",children:[g?(0,i.jsx)(_,{size:13}):(0,i.jsx)(R,{size:13}),(0,i.jsx)("span",{children:g?"Đã chép":"Sao chép"})]})]}),(0,i.jsx)("p",{className:"gb-json-help",children:"Định dạng chuẩn hóa tương thích với REST API và trình phân tích cú pháp khối của Gutenberg."}),(0,i.jsx)("textarea",{rows:18,className:"gb-json-editor",value:m,onChange:e=>u(e.target.value),spellCheck:!1}),p&&(0,i.jsx)("div",{className:"gb-json-error",children:p}),(0,i.jsxs)("button",{type:"button",onClick:()=>{try{const e=JSON.parse(m);if(!e.items||!Array.isArray(e.items))throw new Error('Cấu trúc JSON thiếu mảng "items" hợp lệ.');l(e),b(null)}catch(e){b(e.message||"Lỗi cú pháp JSON không hợp lệ.")}},className:"gb-apply-json-btn",children:[(0,i.jsx)(W,{size:14}),(0,i.jsx)("span",{children:"Cập nhật Menu từ JSON"})]})]})})]})]})},K=x("monitor",[["rect",{width:"20",height:"14",x:"2",y:"3",rx:"2",key:"48i651"}],["line",{x1:"8",x2:"16",y1:"21",y2:"21",key:"1svkeh"}],["line",{x1:"12",x2:"12",y1:"17",y2:"21",key:"vw1qmm"}]]),J=x("laptop",[["path",{d:"M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z",key:"1pdavp"}],["path",{d:"M20.054 15.987H3.946",key:"14rxg9"}]]),F=x("tablet",[["rect",{width:"16",height:"20",x:"4",y:"2",rx:"2",ry:"2",key:"76otgf"}],["line",{x1:"12",x2:"12.01",y1:"18",y2:"18",key:"1dp563"}]]),X=x("smartphone",[["rect",{width:"14",height:"20",x:"5",y:"2",rx:"2",ry:"2",key:"1yt0o3"}],["path",{d:"M12 18h.01",key:"mhygvu"}]]),Q=x("eye",[["path",{d:"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",key:"1nclc0"}],["circle",{cx:"12",cy:"12",r:"3",key:"1v7zrd"}]]),Z=x("pen-line",[["path",{d:"M13 21h8",key:"1jsn5i"}],["path",{d:"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",key:"1a8usu"}]]),Y=x("download",[["path",{d:"M12 15V3",key:"m9g1x1"}],["path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",key:"ih7n3h"}],["path",{d:"m7 10 5 5 5-5",key:"brsn70"}]]),ee=x("rotate-ccw",[["path",{d:"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",key:"1357e3"}],["path",{d:"M3 3v5h5",key:"1xhq8a"}]]);function se({schema:e,onChange:s}){const[t,a]=(0,c.useState)("widescreen"),[l,n]=(0,c.useState)(!0),[r,o]=(0,c.useState)(e.items[0]?.id||null),[d,m]=(0,c.useState)(e.items[0]?.columns[0]?.id||null),[u,p]=(0,c.useState)(e.items[0]?.columns[0]?.blocks[1]?.id||null),b=s=>{o(s);const t=e.items.find(e=>e.id===s),a=t?.columns[0]?.id||null;m(a),p(t?.columns[0]?.blocks[0]?.id||null)},g=(e,s)=>{o(e),m(s)},x=(e,s,t)=>{o(e),m(s),p(t)};return(0,i.jsxs)("div",{className:"gb-editor-shell",children:[(0,i.jsxs)("header",{className:"gb-topbar",children:[(0,i.jsx)("a",{href:"#workspace",onClick:e=>e.preventDefault(),className:"gb-topbar-brand",children:"Gutenberg Polymorphic Menu Studio"}),(0,i.jsx)("nav",{className:"gb-topbar-nav","aria-label":"Chế độ khung hình",children:[{id:"widescreen",label:"Widescreen",icon:K},{id:"desktop",label:"Desktop",icon:J},{id:"tablet",label:"Tablet",icon:F},{id:"mobile",label:"Mobile",icon:X}].map(e=>{const s=e.icon;return(0,i.jsxs)("button",{type:"button",onClick:()=>a(e.id),className:"gb-viewport-btn "+(t===e.id?"is-active":""),children:[(0,i.jsx)(s,{size:14}),(0,i.jsx)("span",{children:e.label})]},e.id)})}),(0,i.jsxs)("div",{className:"gb-topbar-actions",children:[(0,i.jsxs)("button",{type:"button",onClick:()=>n(e=>!e),className:"gb-mode-switch-btn "+(l?"":"is-live"),children:[l?(0,i.jsx)(Q,{size:14}):(0,i.jsx)(Z,{size:14}),(0,i.jsx)("span",{children:l?"Xem thử trực tiếp":"Quay lại Compose"})]}),(0,i.jsxs)("button",{type:"button",onClick:()=>{const s="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(e,null,2)),t=document.createElement("a");t.setAttribute("href",s),t.setAttribute("download","gutenberg-polymorphic-menu.json"),document.body.appendChild(t),t.click(),t.remove()},className:"gb-export-btn",children:[(0,i.jsx)(Y,{size:14}),(0,i.jsx)("span",{children:"Xuất JSON"})]})]})]}),(0,i.jsxs)("div",{className:"gb-workspace-grid",children:[(0,i.jsxs)("aside",{className:"gb-outline-sidebar",children:[(0,i.jsxs)("div",{className:"gb-outline-header",children:[(0,i.jsx)("span",{className:"gb-outline-title",children:"Cấu trúc Cây Block (List View)"}),(0,i.jsxs)("span",{className:"gb-tree-item-meta tabular-nums",children:[e.items.length," mục"]})]}),(0,i.jsx)("ul",{className:"gb-tree-list",children:e.items.map(t=>{const a=r===t.id;return(0,i.jsxs)("li",{className:"gb-tree-node "+(a?"is-selected":""),children:[(0,i.jsxs)("div",{className:"gb-tree-item-row",onClick:()=>b(t.id),children:[(0,i.jsxs)("div",{children:[(0,i.jsx)("div",{className:"gb-tree-item-name",children:t.label}),(0,i.jsxs)("div",{className:"gb-tree-item-meta",children:[t.submenuType," · ",t.layoutMode]})]}),e.items.length>1&&(0,i.jsx)("button",{type:"button",title:"Xóa mục menu",onClick:a=>{a.stopPropagation(),(t=>{if(e.items.length<=1)return;const a=e.items.filter(e=>e.id!==t);s({...e,items:a}),r===t&&o(a[0]?.id||null)})(t.id)},className:"gb-toolbar-btn gb-toolbar-btn--danger",children:(0,i.jsx)(T,{size:13})})]}),a&&t.columns.length>0&&(0,i.jsx)("ul",{className:"gb-tree-children",children:t.columns.map(e=>(0,i.jsx)("li",{children:(0,i.jsxs)("button",{type:"button",onClick:()=>g(t.id,e.id),className:"gb-tree-col-btn "+(d===e.id?"is-active":""),children:[(0,i.jsx)("span",{children:e.title}),(0,i.jsxs)("span",{className:"tabular-nums",children:[e.blocks.length," blk"]})]})},e.id))})]},t.id)})}),(0,i.jsxs)("div",{className:"gb-preset-box",children:[(0,i.jsx)("span",{className:"gb-outline-title",children:"Khôi phục Mẫu Chuẩn"}),(0,i.jsxs)("button",{type:"button",onClick:()=>{s(h),o(h.items[0].id)},className:"gb-preset-btn",children:[(0,i.jsx)(ee,{size:12,style:{marginRight:6,verticalAlign:"middle"}}),"Khôi phục Cấu hình Mặc định"]})]})]}),(0,i.jsx)("main",{className:"gb-canvas-area",children:(0,i.jsx)($,{schema:e,viewport:t,isEditorComposeMode:l,selectedItemId:r,selectedColumnId:d,selectedBlockId:u,onSelectItem:b,onSelectColumn:g,onSelectBlock:x,onUpdateSchema:s})}),(0,i.jsx)(G,{schema:e,selectedItemId:r,selectedColumnId:d,selectedBlockId:u,onUpdateSchema:s,onSelectBlock:x})]})]})}(0,e.registerBlockType)(r,{icon:(0,i.jsx)(t,{icon:l}),edit:function({attributes:e,setAttributes:s}){const t=e.schema&&Array.isArray(e.schema.items)&&e.schema.items.length?e.schema:r.attributes.schema.default,a=(0,n.useBlockProps)({className:"gb-editor-shell"});return(0,i.jsx)("div",{...a,children:(0,i.jsx)(se,{schema:t,onChange:e=>s({schema:e})})})},save:()=>null})}};const s={};function t(a){const i=s[a];if(void 0!==i)return i.exports;const l=s[a]={exports:{}};return e[a](l,l.exports,t),l.exports}t.m=e,(()=>{const e=[];t.O=(s,a,i)=>{if(!a){for(var l=0;l<e.length;l++){let[a,i]=e[l],c=!0;for(var n=0;n<a.length;n++)t.O.j(a[n])?a.splice(n--,1):c=!1;if(c){e.splice(l--,1);const t=i();void 0!==t&&(s=t)}}return s}e.push([a,i])}})(),t.o=(e,s)=>Object.hasOwn(e,s),(()=>{const e={57:0,350:0};t.O.j=s=>0===e[s];const s=(s,a)=>{let[i,l,n]=a;var c,r,o=0;if(i.some(s=>0!==e[s])){for(c in l)t.o(l,c)&&(t.m[c]=l[c]);if(n)var d=n(t)}for(s&&s(a);o<i.length;o++)r=i[o],t.o(e,r)&&e[r]&&e[r][0](),e[r]=0;return t.O(d)},a=globalThis.webpackChunk_jankx_menu_builder||=[];a.forEach(s.bind(null,0)),a.push=s.bind(null,a.push.bind(a))})();let a=t.O(void 0,[350],()=>t(564));a=t.O(a)})();
+/**
+ * Nested Gutenberg block family for the Polymorphic Menu Builder.
+ *
+ * jankx/polymorphic-menu > jankx/menu-wrapper > jankx/menu-item
+ *   > (jankx/mega-menu-grid > jankx/menu-item *)
+ *   > (jankx/dropdown-menu  > jankx/menu-item *)
+ *
+ * Plain JS using WordPress globals so it can be shipped without a build step.
+ * Also exposes window.JankxMenuNested.schemaToBlocks() so the legacy schema
+ * block can offer a one-click conversion.
+ */
+(function () {
+  'use strict';
+
+  var e = wp.element.createElement;
+  var Fragment = wp.element.Fragment;
+  var useState = wp.element.useState;
+  var useEffect = wp.element.useEffect;
+  var blocks = wp.blocks;
+  var editor = wp.blockEditor;
+  var ui = wp.components;
+  var data = wp.data;
+  var __ = wp.i18n.__;
+
+  var MENU_BUILDER = 'jankx/polymorphic-menu';
+  var MENU_WRAPPER = 'jankx/menu-wrapper';
+  var MENU_ITEM = 'jankx/menu-item';
+  var MEGA_GRID = 'jankx/mega-menu-grid';
+  var DROPDOWN = 'jankx/dropdown-menu';
+
+  function field(label, value, onChange, help) {
+    return e(ui.TextControl, {
+      label: label,
+      value: value === undefined || value === null ? '' : value,
+      onChange: onChange,
+      help: help
+    });
+  }
+
+  function textarea(label, value, onChange, rows) {
+    return e(ui.TextareaControl, {
+      label: label,
+      value: value === undefined || value === null ? '' : value,
+      rows: rows || 2,
+      onChange: onChange
+    });
+  }
+
+  function select(label, value, options, onChange) {
+    return e(ui.SelectControl, {
+      label: label,
+      value: value,
+      options: options,
+      onChange: onChange
+    });
+  }
+
+  function toggle(label, checked, onChange) {
+    return e(ui.ToggleControl, {
+      label: label,
+      checked: !!checked,
+      onChange: onChange
+    });
+  }
+
+  function number(label, value, onChange) {
+    return e(ui.TextControl, {
+      type: 'number',
+      label: label,
+      value: value === undefined || value === null ? '' : value,
+      onChange: function (next) {
+        onChange(parseFloat(next) || 0);
+      }
+    });
+  }
+
+  function body(title, children, initialOpen) {
+    return e(ui.PanelBody, { title: title, initialOpen: initialOpen !== false }, children);
+  }
+
+  function patch(props, key, value) {
+    var next = {};
+    next[key] = value;
+    props.setAttributes(next);
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Frontend-shaped preview helpers                                         */
+  /* ---------------------------------------------------------------------- */
+
+  var ICONS = {
+    box: [
+      ['path', 'M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'],
+      ['path', 'm3.3 7 8.7 5 8.7-5'],
+      ['path', 'M12 22V12']
+    ],
+    user: [
+      ['path', 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'],
+      ['circle', 12, 7, 4]
+    ],
+    rocket: [
+      ['path', 'M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z'],
+      ['path', 'm12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z']
+    ],
+    menu: [
+      ['path', 'M4 5h16'],
+      ['path', 'M4 12h16'],
+      ['path', 'M4 19h16']
+    ],
+    x: [['path', 'M18 6 6 18'], ['path', 'm6 6 12 12']],
+    'chevron-down': [['path', 'm6 9 6 6 6-6']],
+    'chevron-right': [['path', 'm9 18 6-6-6-6']],
+    'chevron-left': [['path', 'm15 18-6-6 6-6']],
+    'arrow-right': [['path', 'M5 12h14'], ['path', 'm12 5 7 7-7 7']],
+    search: [
+      ['path', 'm21 21-4.34-4.34'],
+      ['circle', 11, 11, 8]
+    ]
+  };
+
+  function icon(name, size, className) {
+    var shapes = ICONS[name] || [];
+    return e(
+      'svg',
+      {
+        xmlns: 'http://www.w3.org/2000/svg',
+        width: size || 16,
+        height: size || 16,
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: 2,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+        className: className || undefined,
+        'aria-hidden': true,
+        focusable: 'false'
+      },
+      shapes.map(function (shape) {
+        return shape[0] === 'circle'
+          ? e('circle', { cx: shape[1], cy: shape[2], r: shape[3] })
+          : e('path', { d: shape[1] });
+      })
+    );
+  }
+
+  function brandPreview(a) {
+    if (a.showBrand === false) {
+      return null;
+    }
+    var mode = a.brandMode || 'text';
+    var name = a.brandName || __('Menu');
+    var inner = a.brandLogo
+      ? e('img', { src: a.brandLogo, alt: name, style: { height: 32, width: 'auto' } })
+      : e(
+        Fragment,
+        null,
+        e('span', { className: 'poly-brand-cube' }, icon('box', 18)),
+        e('span', { className: 'poly-brand-wordmark' }, name)
+      );
+
+    return e(
+      'a',
+      { href: a.brandUrl || '/', className: 'poly-brand-lockup poly-brand-lockup--' + mode },
+      inner
+    );
+  }
+
+  function searchPreview(a, layout) {
+    if (layout !== 'header' || !a.showSearch) {
+      return null;
+    }
+    var placeholder = a.searchPlaceholder || __('Tìm kiếm...');
+    return e(
+      'form',
+      { role: 'search', method: 'get', action: '/', className: 'poly-header-search' },
+      e('label', { className: 'screen-reader-text' }, placeholder),
+      e(
+        'div',
+        { className: 'poly-header-search__inside' },
+        e('input', {
+          className: 'poly-header-search__input',
+          type: 'search',
+          name: 's',
+          placeholder: placeholder,
+          readOnly: true
+        }),
+        e('button', {
+          className: 'poly-header-search__button',
+          type: 'submit',
+          'aria-label': __('Tìm')
+        }, icon('search', 18))
+      )
+    );
+  }
+
+  function actionsPreview(a) {
+    var children = [];
+    var actions = Array.isArray(a.utilityActions) ? a.utilityActions : [];
+
+    actions.forEach(function (action) {
+      if (!action || typeof action !== 'object') {
+        return;
+      }
+      if (action.type === 'html') {
+        children.push(e('div', {
+          className: 'poly-utility-action',
+          dangerouslySetInnerHTML: { __html: String(action.html || '') }
+        }));
+        return;
+      }
+      children.push(e(
+        'a',
+        {
+          href: action.url || '#',
+          className: 'poly-utility-action poly-utility-link',
+          'aria-label': action.label || ''
+        },
+        action.iconSvg
+          ? e('span', { dangerouslySetInnerHTML: { __html: String(action.iconSvg) } })
+          : icon('arrow-right', 16)
+      ));
+    });
+
+    if (a.showLogin && !actions.length) {
+      children.push(e(
+        'a',
+        { href: '#', className: 'poly-login-link' },
+        icon('user', 14),
+        e('span', null, a.loginLabel || __('Đăng nhập'))
+      ));
+    }
+    if (a.showCta) {
+      children.push(e(
+        'a',
+        { href: a.ctaUrl || '#', className: 'poly-header-cta' },
+        icon('rocket', 14),
+        e('span', null, a.ctaLabel || '')
+      ));
+    }
+
+    children.push(e(
+      'button',
+      {
+        type: 'button',
+        className: 'poly-mobile-toggle-btn',
+        'data-action': 'toggle-compact',
+        'aria-expanded': 'false',
+        'aria-label': __('Mở menu điều hướng')
+      },
+      e('span', { className: 'poly-toggle-open' }, icon('menu', 17), e('span', null, a.mobileToggleLabel || __('Menu'))),
+      e('span', { className: 'poly-toggle-close' }, icon('x', 17), e('span', null, __('Đóng')))
+    ));
+
+    return children;
+  }
+
+  function navItemPreview(a, orientation, inner) {
+    var type = a.submenuType || 'none';
+    var hasPanel = type !== 'none';
+    var label = a.label || '';
+    var url = a.url || '#';
+    var trigger = a.trigger === 'click' ? 'click' : 'hover';
+    var vertical = orientation === 'vertical';
+    var link;
+
+    if (vertical) {
+      var left = e(
+        'div',
+        { className: 'poly-vertical-link-left' },
+        e('span', { className: 'poly-vertical-link-title' }, label),
+        e('span', { className: 'poly-vertical-link-badge' }, type)
+      );
+      link = hasPanel
+        ? e('button', { type: 'button', className: 'poly-vertical-link' }, left, icon('chevron-right', 15))
+        : e('a', { href: url, className: 'poly-vertical-link' }, left);
+    } else {
+      link = hasPanel
+        ? e(
+          'button',
+          { type: 'button', className: 'poly-nav-link', 'data-action': 'nav-toggle' },
+          e('span', null, label),
+          icon('chevron-down', 14, 'poly-nav-chevron')
+        )
+        : e('a', { href: url, className: 'poly-nav-link' }, e('span', null, label));
+    }
+
+    return e(
+      'div',
+      {
+        className: vertical
+          ? 'poly-vertical-item-wrap'
+          : 'poly-nav-item-wrap' + ((type === 'mega' || type === 'half-mega') ? ' poly-nav-item-wrap--mega' : ''),
+        'data-item-id': a.id || '',
+        'data-trigger': trigger
+      },
+      link,
+      inner
+    );
+  }
+
+  function panelItemPreview(a, inner) {
+    var role = a.role || 'link';
+    if (role === 'column') {
+      return e(
+        'div',
+        { className: 'poly-submenu-column' + (a.isHighlightedCard ? ' is-promo-card' : '') },
+        e('div', { className: 'poly-column-blocks' }, inner)
+      );
+    }
+
+    var type = a.contentType || 'link';
+    var title = a.label || '';
+    var description = a.description || '';
+    var body;
+
+    switch (type) {
+      case 'heading':
+        body = e(
+          'div',
+          { className: 'gb-block-heading' },
+          e('h4', { className: 'gb-heading-text' + (parseInt(a.level, 10) === 3 ? ' gb-heading-text--lg' : '') }, title)
+        );
+        break;
+
+      case 'paragraph':
+        body = e('p', { className: 'gb-block-paragraph' }, description || title);
+        break;
+
+      case 'buttons':
+        body = e(
+          'div',
+          { className: 'gb-block-buttons' },
+          e(
+            'button',
+            { type: 'button', className: 'gb-cta-btn gb-cta-btn--' + (a.buttonVariant === 'outline' ? 'outline' : 'primary') },
+            e('span', null, a.buttonLabel || __('Xem thêm'))
+          )
+        );
+        break;
+
+      case 'search':
+        body = e(
+          'div',
+          { className: 'gb-block-search' },
+          icon('search', 14, 'gb-search-icon'),
+          e('input', { type: 'text', className: 'gb-search-input', placeholder: a.placeholder || __('Tìm kiếm...'), readOnly: true })
+        );
+        break;
+
+      case 'image':
+        body = e(
+          'div',
+          { className: 'gb-block-image' },
+          e(
+            'div',
+            { className: 'gb-image-frame aspect-' + String(a.imageAspect || '16:9').replace(':', '-') },
+            e('div', { className: 'media-artwork' }, e('span', null, title || __('Hình ảnh')))
+          ),
+          e(
+            'div',
+            { className: 'gb-image-body' },
+            e('div', { className: 'gb-image-title' }, title),
+            a.imageCaption ? e('p', { className: 'gb-image-caption' }, a.imageCaption) : null
+          )
+        );
+        break;
+
+      case 'link':
+      default:
+        body = e(
+          'a',
+          { href: a.url || '#', className: 'gb-block-nav-link' },
+          e(
+            'div',
+            { className: 'gb-nav-link-top' },
+            e('span', { className: 'gb-nav-link-title' }, title),
+            a.badgeText
+              ? e('span', { className: 'gb-nav-link-pro-tag' }, a.badgeText)
+              : (description === '' ? icon('arrow-right', 13, 'gb-nav-link-arrow') : null)
+          ),
+          description === '' ? null : e('p', { className: 'gb-nav-link-desc' }, description)
+        );
+    }
+
+    return e('div', { className: 'gb-core-block-wrapper' }, body, inner);
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Root                                                                    */
+  /* ---------------------------------------------------------------------- */
+
+  var OUR_BLOCKS = [MENU_BUILDER, MENU_WRAPPER, MENU_ITEM, MEGA_GRID, DROPDOWN];
+
+  /* Recover core/missing blocks that an older cached editor script created. */
+  function repairMissingBlocks(clientId) {
+    ensureBlockTypes();
+    var store = data.select('core/block-editor');
+    var root = store && store.getBlock ? store.getBlock(clientId) : null;
+    if (!root) {
+      return;
+    }
+
+    var replacements = [];
+    (function walk(block) {
+      (block.innerBlocks || []).forEach(function (child) {
+        if (child.name === 'core/missing' && OUR_BLOCKS.indexOf(child.attributes.originalName) !== -1) {
+          replacements.push({
+            clientId: child.clientId,
+            originalName: child.attributes.originalName,
+            content: child.attributes.originalContent || ''
+          });
+        } else {
+          walk(child);
+        }
+      });
+    })(root);
+
+    replacements.forEach(function (item) {
+      var parsed = item.content ? blocks.parse(item.content) : [];
+      var replacement = parsed.length ? parsed[0] : blocks.createBlock(item.originalName, {}, []);
+      if (replacement.name !== 'core/missing') {
+        data.dispatch('core/block-editor').replaceBlock(item.clientId, replacement);
+      }
+    });
+  }
+
+  function BuilderEdit(props) {
+    var a = props.attributes || {};
+    useEffect(function () { repairMissingBlocks(props.clientId); }, [props.clientId]);
+
+    var vertical = a.orientation === 'vertical';
+    var layout = a.layout || 'header';
+    var transform = a.mobileTransform || 'drawer-accordion';
+    var innerProps = editor.useInnerBlocksProps(
+      {
+        className: vertical ? 'poly-menu-root-inner' : 'poly-header-container',
+        style: !vertical && a.widescreenMaxWidth
+          ? { maxWidth: a.widescreenMaxWidth, marginInline: 'auto' }
+          : undefined
+      },
+      {
+        template: [[MENU_WRAPPER, {}]],
+        templateLock: false,
+        renderAppender: editor.InnerBlocks.ButtonBlockAppender
+      }
+    );
+
+    var innerElement;
+    if (vertical) {
+      innerElement = e(
+        Fragment,
+        null,
+        brandPreview(a),
+        e('div', { className: 'poly-vertical-kicker' }, 'VERTICAL NAVIGATION (' + (a.verticalExpandMode || 'flyout-right') + ')'),
+        e('div', innerProps)
+      );
+    } else {
+      var kids = innerProps.children
+        ? (Array.isArray(innerProps.children) ? innerProps.children : [innerProps.children])
+        : [];
+      innerElement = e(
+        'div',
+        Object.assign({}, innerProps, {
+          children: [brandPreview(a)].concat(kids, [
+            searchPreview(a, layout),
+            e('div', { className: 'poly-header-actions' }, actionsPreview(a))
+          ])
+        })
+      );
+    }
+
+    var shell = vertical
+      ? e(
+        'aside',
+        { className: 'poly-vertical-sidebar', style: { width: Math.max(200, parseInt(a.verticalWidth, 10) || 300) } },
+        innerElement
+      )
+      : e('header', { className: 'poly-site-header poly-site-header--' + layout }, innerElement);
+
+    var legacyToolbar = null;
+    if (a.schema && Array.isArray(a.schema.items) && a.schema.items.length) {
+      legacyToolbar = e(
+        editor.BlockControls,
+        null,
+        e(
+          ui.ToolbarGroup,
+          null,
+          e(
+            ui.ToolbarButton,
+            {
+              title: __('Convert schema sang nested blocks'),
+              isPrimary: true,
+              onClick: function () {
+                var next = schemaToBlocks(a.schema)[0];
+                if (a.anchor) {
+                  next.attributes.anchor = a.anchor;
+                }
+                if (a.className) {
+                  next.attributes.className = a.className;
+                }
+                data.dispatch('core/block-editor').replaceBlock(props.clientId, next);
+              }
+            },
+            __('Convert Schema')
+          )
+        )
+      );
+    }
+
+    return e(
+      Fragment,
+      null,
+      legacyToolbar,
+      e(
+        editor.InspectorControls,
+        null,
+        body(__('Tổng quan Menu Builder'), [
+          field(__('Tên menu'), a.menuTitle, function (v) { patch(props, 'menuTitle', v); }),
+          field(__('Tên thương hiệu'), a.brandName, function (v) { patch(props, 'brandName', v); }),
+          field(__('URL logo'), a.brandLogo, function (v) { patch(props, 'brandLogo', v); }),
+          field(__('URL thương hiệu'), a.brandUrl, function (v) { patch(props, 'brandUrl', v); }),
+          select(__('Chế độ thương hiệu'), a.brandMode || 'text', [
+            { label: 'Site title', value: 'site-title' },
+            { label: 'Logo', value: 'logo' },
+            { label: 'Text + icon', value: 'text' }
+          ], function (v) { patch(props, 'brandMode', v); }),
+          toggle(__('Hiện thương hiệu'), a.showBrand, function (v) { patch(props, 'showBrand', v); }),
+          select(__('Hướng menu'), a.orientation || 'horizontal', [
+            { label: __('Ngang (header)'), value: 'horizontal' },
+            { label: __('Dọc (sidebar)'), value: 'vertical' }
+          ], function (v) { patch(props, 'orientation', v); }),
+          a.orientation === 'vertical' ? number(__('Chiều rộng sidebar'), a.verticalWidth, function (v) { patch(props, 'verticalWidth', v); }) : null,
+          a.orientation === 'vertical' ? select(__('Cách mở submenu'), a.verticalExpandMode || 'flyout-right', [
+            { label: __('Flyout bên phải'), value: 'flyout-right' },
+            { label: __('Accordion inline'), value: 'accordion-inline' }
+          ], function (v) { patch(props, 'verticalExpandMode', v); }) : null,
+          select(__('Biến đổi mobile'), transform, [
+            { label: 'Drawer accordion', value: 'drawer-accordion' },
+            { label: 'Push-in trái', value: 'push-in-left' },
+            { label: 'Push-in phải', value: 'push-in-right' },
+            { label: 'Slide drilldown', value: 'slide-drilldown' },
+            { label: 'Fullscreen grid', value: 'fullscreen-grid' }
+          ], function (v) { patch(props, 'mobileTransform', v); }),
+          number(__('Khoảng cách menu (px)'), a.gapPx, function (v) { patch(props, 'gapPx', v); }),
+          number(__('Chiều rộng tối đa (px)'), a.widescreenMaxWidth, function (v) { patch(props, 'widescreenMaxWidth', v); }),
+          toggle(__('Header cố định'), a.stickyHeader, function (v) { patch(props, 'stickyHeader', v); }),
+          toggle(__('Hiện tìm kiếm'), a.showSearch, function (v) { patch(props, 'showSearch', v); }),
+          a.showSearch ? field(__('Gợi ý tìm kiếm'), a.searchPlaceholder, function (v) { patch(props, 'searchPlaceholder', v); }) : null
+        ]),
+        body(__('Hành động header'), [
+          toggle(__('Hiện CTA'), a.showCta, function (v) { patch(props, 'showCta', v); }),
+          field(__('Nhãn CTA'), a.ctaLabel, function (v) { patch(props, 'ctaLabel', v); }),
+          field(__('URL CTA'), a.ctaUrl, function (v) { patch(props, 'ctaUrl', v); }),
+          toggle(__('Hiện đăng nhập'), a.showLogin, function (v) { patch(props, 'showLogin', v); }),
+          field(__('Nhãn nút mobile'), a.mobileToggleLabel, function (v) { patch(props, 'mobileToggleLabel', v); })
+        ], false)
+      ),
+      e(
+        'div',
+        editor.useBlockProps({
+          className: 'jankx-menu-editor poly-frontend poly-frontend--' + (vertical ? 'vertical' : 'horizontal')
+            + (a.stickyHeader ? ' poly-frontend--sticky' : ''),
+          'data-poly-menu': true,
+          'data-orientation': vertical ? 'vertical' : 'horizontal',
+          'data-transform': transform,
+          id: a.anchor || undefined
+        }),
+        shell
+      )
+    );
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Wrapper                                                                 */
+  /* ---------------------------------------------------------------------- */
+
+  function WrapperEdit(props) {
+    var a = props.attributes || {};
+    var context = props.context || {};
+    var vertical = context['jankx/menuOrientation'] === 'vertical';
+    var gap = context['jankx/menuGap'] !== undefined
+      ? Math.max(0, parseInt(context['jankx/menuGap'], 10) || 0)
+      : 24;
+
+    var innerProps = editor.useInnerBlocksProps(
+      {
+        className: vertical ? 'poly-vertical-nav' : 'poly-primary-nav',
+        style: { gap: gap + 'px' },
+        'aria-label': a.label || __('Menu chính')
+      },
+      {
+        template: [
+          [MENU_ITEM, { label: __('Mục 1') }],
+          [MENU_ITEM, { label: __('Mục 2'), submenuType: 'dropdown' }]
+        ],
+        templateLock: false,
+        renderAppender: editor.InnerBlocks.ButtonBlockAppender
+      }
+    );
+
+    return e(
+      Fragment,
+      null,
+      e(
+        editor.InspectorControls,
+        null,
+        body(__('Menu Wrapper'), [
+          field(__('Nhãn điều hướng (aria-label)'), a.label, function (v) { patch(props, 'label', v); })
+        ])
+      ),
+      e('nav', innerProps)
+    );
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Menu item                                                               */
+  /* ---------------------------------------------------------------------- */
+
+  function insertPanel(props, name) {
+    var existing = data.select('core/block-editor').getBlocks(props.clientId) || [];
+    var found = existing.some(function (block) {
+      return block.name === MEGA_GRID || block.name === DROPDOWN;
+    });
+    if (found) {
+      return;
+    }
+    data.dispatch('core/block-editor').insertBlocks(
+      blocks.createBlock(name),
+      undefined,
+      props.clientId
+    );
+  }
+
+  function MenuItemEdit(props) {
+    var a = props.attributes || {};
+    var context = props.context || {};
+    var inPanel = !!context['jankx/menuParent'];
+    var isColumn = a.role === 'column';
+    var type = a.submenuType || 'none';
+
+    useEffect(
+      function () {
+        if (inPanel || type === 'none') {
+          return;
+        }
+        var desired = type === 'dropdown' ? DROPDOWN : MEGA_GRID;
+        var existing = data.select('core/block-editor').getBlocks(props.clientId) || [];
+        var has_panel = existing.some(function (block) {
+          return block.name === MEGA_GRID || block.name === DROPDOWN;
+        });
+        if (!has_panel) {
+          data.dispatch('core/block-editor').insertBlocks(
+            blocks.createBlock(desired),
+            undefined,
+            props.clientId
+          );
+        }
+      },
+      [type, inPanel]
+    );
+
+    var innerProps = editor.useInnerBlocksProps(
+      { className: 'poly-menu-item-inner' },
+      {
+        templateLock: false,
+        renderAppender: editor.InnerBlocks.ButtonBlockAppender
+      }
+    );
+    var inner = e('div', innerProps);
+
+    var inspectorChildren = [];
+
+    if (inPanel) {
+      inspectorChildren.push(
+        select(__('Vai trò'), a.role || 'link', [
+          { label: __('Liên kết / nội dung'), value: 'link' },
+          { label: __('Cột (mega menu)'), value: 'column' }
+        ], function (v) { patch(props, 'role', v); })
+      );
+      if (!isColumn) {
+        inspectorChildren.push(
+          select(__('Loại nội dung'), a.contentType || 'link', [
+            { label: __('Liên kết'), value: 'link' },
+            { label: __('Tiêu đề'), value: 'heading' },
+            { label: __('Đoạn văn'), value: 'paragraph' },
+            { label: __('Nút bấm'), value: 'buttons' },
+            { label: __('Tìm kiếm'), value: 'search' },
+            { label: __('Hình ảnh'), value: 'image' }
+          ], function (v) { patch(props, 'contentType', v); })
+        );
+      }
+      inspectorChildren.push(field(__('Tiêu đề / nhãn'), a.label, function (v) { patch(props, 'label', v); }));
+      if (a.contentType === 'paragraph' || a.contentType === 'link') {
+        inspectorChildren.push(textarea(__('Mô tả'), a.description, function (v) { patch(props, 'description', v); }));
+      }
+      if (a.contentType === 'link') {
+        inspectorChildren.push(field(__('URL'), a.url, function (v) { patch(props, 'url', v); }));
+        inspectorChildren.push(field(__('Badge'), a.badgeText, function (v) { patch(props, 'badgeText', v); }));
+      }
+      if (a.contentType === 'heading') {
+        inspectorChildren.push(number(__('Cấp tiêu đề'), a.level, function (v) { patch(props, 'level', v); }));
+      }
+      if (a.contentType === 'buttons') {
+        inspectorChildren.push(field(__('Nhãn nút'), a.buttonLabel, function (v) { patch(props, 'buttonLabel', v); }));
+        inspectorChildren.push(select(__('Kiểu nút'), a.buttonVariant || 'primary', [
+          { label: 'Primary', value: 'primary' },
+          { label: 'Outline', value: 'outline' }
+        ], function (v) { patch(props, 'buttonVariant', v); }));
+      }
+      if (a.contentType === 'search') {
+        inspectorChildren.push(field(__('Gợi ý tìm kiếm'), a.placeholder, function (v) { patch(props, 'placeholder', v); }));
+      }
+      if (a.contentType === 'image') {
+        inspectorChildren.push(field(__('Chú thích ảnh'), a.imageCaption, function (v) { patch(props, 'imageCaption', v); }));
+        inspectorChildren.push(field(__('Tỷ lệ ảnh'), a.imageAspect, function (v) { patch(props, 'imageAspect', v); }));
+      }
+      inspectorChildren.push(toggle(__('Cột nổi bật'), a.isHighlightedCard, function (v) { patch(props, 'isHighlightedCard', v); }));
+    } else {
+      inspectorChildren.push(field(__('Nhãn hiển thị'), a.label, function (v) { patch(props, 'label', v); }));
+      inspectorChildren.push(field(__('URL đích'), a.url, function (v) { patch(props, 'url', v); }));
+      inspectorChildren.push(select(__('Kiểu submenu'), type, [
+        { label: __('Không có submenu'), value: 'none' },
+        { label: 'Mega Menu', value: 'mega' },
+        { label: 'Half Mega', value: 'half-mega' },
+        { label: 'Dropdown', value: 'dropdown' },
+        { label: 'Flyout', value: 'flyout' }
+      ], function (v) { patch(props, 'submenuType', v); }));
+      inspectorChildren.push(select(__('Kích hoạt'), a.trigger || 'hover', [
+        { label: __('Hover'), value: 'hover' },
+        { label: __('Click'), value: 'click' }
+      ], function (v) { patch(props, 'trigger', v); }));
+    }
+
+    var toolbar = null;
+    if (!inPanel) {
+      toolbar = e(
+        editor.BlockControls,
+        null,
+        e(
+          ui.ToolbarGroup,
+          null,
+          e(ui.ToolbarButton, {
+            title: __('Chèn Mega Menu Grid'),
+            isActive: false,
+            onClick: function () { insertPanel(props, MEGA_GRID); }
+          }, __('Mega Grid')),
+          e(ui.ToolbarButton, {
+            title: __('Chèn Dropdown Menu'),
+            isActive: false,
+            onClick: function () { insertPanel(props, DROPDOWN); }
+          }, __('Dropdown'))
+        )
+      );
+    }
+
+    var preview = inPanel
+      ? panelItemPreview(a, inner)
+      : navItemPreview(a, context['jankx/menuOrientation'] === 'vertical' ? 'vertical' : 'horizontal', inner);
+
+    return e(
+      Fragment,
+      null,
+      toolbar,
+      e(editor.InspectorControls, null, body(__('Menu Item'), inspectorChildren)),
+      preview
+    );
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Panels                                                                  */
+  /* ---------------------------------------------------------------------- */
+
+  function panelModifier(context, fallback) {
+    var parentType = context && context['jankx/menuType'];
+    if (parentType === 'half-mega') {
+      return 'poly-submenu--half-mega';
+    }
+    if (parentType === 'flyout') {
+      return 'poly-submenu--flyout';
+    }
+    return fallback;
+  }
+
+  function MegaGridEdit(props) {
+    var a = props.attributes || {};
+    var columns = Math.max(1, parseInt(a.columnsCount, 10) || 1);
+    var layout = a.layoutMode || 'grid';
+    var innerProps = editor.useInnerBlocksProps(
+      {
+        className: 'poly-submenu-grid',
+        style: { gridTemplateColumns: layout === 'list' ? '1fr' : 'repeat(' + columns + ', minmax(0, 1fr))' }
+      },
+      {
+        template: [[MENU_ITEM, { role: 'column', label: 'CỘT 1' }]],
+        templateLock: false,
+        renderAppender: editor.InnerBlocks.ButtonBlockAppender
+      }
+    );
+
+    var footer = a.featuredNote
+      ? e(
+        'div',
+        { className: 'poly-submenu-footer' },
+        e('span', { className: 'poly-submenu-footer-note' }, a.featuredNote),
+        e('span', { className: 'poly-submenu-footer-meta' }, 'MEGA · ' + columns + ' cột')
+      )
+      : null;
+
+    return e(
+      Fragment,
+      null,
+      e(
+        editor.InspectorControls,
+        null,
+        body(__('Mega Menu Grid'), [
+          number(__('Số cột'), a.columnsCount, function (v) { patch(props, 'columnsCount', Math.max(1, v)); }),
+          select(__('Bố cục'), layout, [
+            { label: __('Grid cột'), value: 'grid' },
+            { label: __('Danh sách'), value: 'list' }
+          ], function (v) { patch(props, 'layoutMode', v); }),
+          field(__('Ghi chú dưới panel'), a.featuredNote, function (v) { patch(props, 'featuredNote', v); })
+        ])
+      ),
+      e(
+        'div',
+        {
+          className: 'poly-submenu ' + panelModifier(props.context, 'poly-submenu--mega')
+            + ' anchor-item layout-' + layout
+        },
+        e('div', innerProps),
+        footer
+      )
+    );
+  }
+
+  function DropdownEdit(props) {
+    var a = props.attributes || {};
+    var layout = a.layoutMode || 'list';
+    var innerProps = editor.useInnerBlocksProps(
+      { className: 'poly-submenu-grid', style: { gridTemplateColumns: '1fr' } },
+      {
+        template: [
+          [MENU_ITEM, { label: __('Liên kết 1') }],
+          [MENU_ITEM, { label: __('Liên kết 2') }]
+        ],
+        templateLock: false,
+        renderAppender: editor.InnerBlocks.ButtonBlockAppender
+      }
+    );
+
+    return e(
+      Fragment,
+      null,
+      e(
+        editor.InspectorControls,
+        null,
+        body(__('Dropdown Menu'), [
+          field(__('Ghi chú'), a.featuredNote, function (v) { patch(props, 'featuredNote', v); }),
+          select(__('Căn panel'), a.align || 'left', [
+            { label: __('Trái'), value: 'left' },
+            { label: __('Phải'), value: 'right' }
+          ], function (v) { patch(props, 'align', v); })
+        ])
+      ),
+      e(
+        'div',
+        {
+          className: 'poly-submenu ' + panelModifier(props.context, 'poly-submenu--dropdown')
+            + ' anchor-item layout-' + layout
+        },
+        e('div', innerProps)
+      )
+    );
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Legacy schema -> nested blocks                                          */
+  /* ---------------------------------------------------------------------- */
+
+  function contentBlockToItem(block) {
+    var name = (String(block && block.blockName) || '').replace('core/', '');
+    var att = (block && block.attributes) || {};
+    var common = {
+      id: String(block && block.id || ''),
+      label: String(att.title || ''),
+      description: String(att.description || ''),
+      url: String(att.url || '#')
+    };
+
+    switch (name) {
+      case 'heading':
+        return [MENU_ITEM, Object.assign({}, common, { contentType: 'heading', level: parseInt(att.level, 10) || 4 })];
+      case 'paragraph':
+        return [MENU_ITEM, Object.assign({}, common, { contentType: 'paragraph' })];
+      case 'buttons':
+        return [MENU_ITEM, Object.assign({}, common, { contentType: 'buttons', buttonLabel: String(att.buttonLabel || 'Xem thêm'), buttonVariant: String(att.buttonVariant || 'primary') })];
+      case 'search':
+        return [MENU_ITEM, Object.assign({}, common, { contentType: 'search', placeholder: String(att.placeholder || 'Tìm kiếm...') })];
+      case 'image':
+        return [MENU_ITEM, Object.assign({}, common, { contentType: 'image', imageCaption: String(att.imageCaption || ''), imageAspect: String(att.imageAspect || '16:9'), imageTheme: String(att.imageTheme || '') })];
+      case 'navigation-link':
+      default:
+        return [MENU_ITEM, Object.assign({}, common, { contentType: 'link', badgeText: String(att.badgeText || '') })];
+    }
+  }
+
+  function makeBlock(tuple) {
+    if (!Array.isArray(tuple)) {
+      return tuple;
+    }
+    var children = (tuple[2] || []).map(makeBlock);
+    return blocks.createBlock(tuple[0], tuple[1] || {}, children);
+  }
+
+  function schemaToBlocks(schema) {
+    ensureBlockTypes();
+    var attrs = (schema && schema.attributes) || {};
+    var items = (schema && Array.isArray(schema.items)) ? schema.items : [];
+    var itemBlocks = [];
+
+    items.forEach(function (item) {
+      var type = String(item.submenuType || 'none');
+      var panelName = type === 'dropdown' ? DROPDOWN : MEGA_GRID;
+      var children = [];
+      var columns = Array.isArray(item.columns) ? item.columns : [];
+
+      if (type !== 'none') {
+        if (type === 'dropdown') {
+          columns.forEach(function (col) {
+            (col.blocks || []).forEach(function (blk) {
+              children.push(contentBlockToItem(blk));
+            });
+          });
+        } else {
+          columns.forEach(function (col) {
+            var columnChildren = (col.blocks || []).map(contentBlockToItem);
+            children.push([
+              MENU_ITEM,
+              {
+                id: String(col.id || ''),
+                label: String(col.title || 'CỘT'),
+                role: 'column',
+                isHighlightedCard: !!col.isHighlightedCard,
+                contentType: 'link'
+              },
+              columnChildren
+            ]);
+          });
+        }
+
+        itemBlocks.push([
+          MENU_ITEM,
+          {
+            id: String(item.id || ''),
+            label: String(item.label || ''),
+            url: String(item.url || '#'),
+            submenuType: type,
+            trigger: String(item.trigger || 'hover'),
+            widthPreset: String(item.widthPreset || 'auto'),
+            layoutMode: String(item.layoutMode || 'grid'),
+            columnsCount: parseInt(item.columnsCount, 10) || columns.length || 1
+          },
+          [[panelName, { columnsCount: parseInt(item.columnsCount, 10) || columns.length || 1, layoutMode: String(item.layoutMode || 'grid'), widthPreset: String(item.widthPreset || 'auto') }, children]]
+        ]);
+        return;
+      }
+
+      itemBlocks.push([MENU_ITEM, {
+        id: String(item.id || ''),
+        label: String(item.label || ''),
+        url: String(item.url || '#'),
+        submenuType: 'none',
+        trigger: String(item.trigger || 'hover')
+      }]);
+    });
+
+    var builderAttrs = {};
+    Object.keys(attrs).forEach(function (key) {
+      builderAttrs[key] = attrs[key];
+    });
+
+    return [[MENU_BUILDER, builderAttrs, [[MENU_WRAPPER, { label: String(attrs.menuTitle || 'Menu chính') }, itemBlocks]]]].map(makeBlock);
+  }
+
+  function ensureBlockTypes() {
+    [
+      [MENU_BUILDER, { edit: BuilderEdit, save: function () { return e(editor.InnerBlocks.Content); } }],
+      [MENU_WRAPPER, { edit: WrapperEdit, save: function () { return e(editor.InnerBlocks.Content); } }],
+      [MENU_ITEM, { edit: MenuItemEdit, save: function () { return e(editor.InnerBlocks.Content); } }],
+      [MEGA_GRID, { edit: MegaGridEdit, save: function () { return e(editor.InnerBlocks.Content); } }],
+      [DROPDOWN, { edit: DropdownEdit, save: function () { return e(editor.InnerBlocks.Content); } }]
+    ].forEach(function (pair) {
+      if (!blocks.getBlockType(pair[0])) {
+        blocks.registerBlockType(pair[0], pair[1]);
+      }
+    });
+  }
+
+  window.JankxMenuNested = {
+    schemaToBlocks: schemaToBlocks,
+    ensureBlockTypes: ensureBlockTypes
+  };
+
+  /* ---------------------------------------------------------------------- */
+  /* Register                                                                */
+  /* ---------------------------------------------------------------------- */
+
+  ensureBlockTypes();
+})();

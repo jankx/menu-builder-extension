@@ -1,0 +1,40 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "jankx/dropdown-menu",
+    "version": "2.0.1",
+    "title": "Dropdown Menu",
+    "category": "jankx",
+    "description": "Panel dropdown gồm các Menu Item con.",
+    "textdomain": "jankx",
+    "editorScript": "file:./nested.js",
+    "editorStyle": "file:./editor.css",
+    "attributes": {
+        "panelType": {
+            "type": "string",
+            "default": "dropdown"
+        },
+        "columnsCount": {
+            "type": "number",
+            "default": 1
+        },
+        "layoutMode": {
+            "type": "string",
+            "default": "list"
+        },
+        "widthPreset": {
+            "type": "string",
+            "default": "auto"
+        },
+        "align": {
+            "type": "string",
+            "default": "left"
+        }
+    },
+    "providesContext": {
+        "jankx/menuParent": "panelType"
+    },
+    "supports": {
+        "html": false
+    }
+}
