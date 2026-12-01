@@ -144,20 +144,43 @@
     );
   }
 
+  /* The frontend renders get_bloginfo('name') for the site-title mode
+   * (templates/menu.php). Mirror it so the canvas shows the real brand. */
+  function currentSiteTitle() {
+    try {
+      var core = data.select('core');
+      var info = core && typeof core.getSiteInfo === 'function' ? core.getSiteInfo() : null;
+      var title = (info && (info.siteTitle || info.title || info.name)) || '';
+      if (!title && core && typeof core.getEntityRecord === 'function') {
+        var root = core.getEntityRecord('root', '/');
+        title = (root && (root.name || root.title)) || '';
+      }
+      return String(title || '');
+    } catch (err) {
+      return '';
+    }
+  }
+
   function brandPreview(a) {
     if (a.showBrand === false) {
       return null;
     }
-    var mode = a.brandMode || 'text';
+    var mode = a.brandMode || 'site-title';
     var name = a.brandName || __('Menu');
-    var inner = a.brandLogo
-      ? e('img', { src: a.brandLogo, alt: name, style: { height: 32, width: 'auto' } })
-      : e(
+    var inner;
+
+    if (a.brandLogo) {
+      inner = e('img', { src: a.brandLogo, alt: name, style: { height: 32, width: 'auto' } });
+    } else if (mode === 'site-title') {
+      inner = currentSiteTitle() || name;
+    } else {
+      inner = e(
         Fragment,
         null,
         e('span', { className: 'poly-brand-cube' }, icon('box', 18)),
         e('span', { className: 'poly-brand-wordmark' }, name)
       );
+    }
 
     return e(
       'a',
@@ -255,7 +278,17 @@
     return children;
   }
 
-  function navItemPreview(a, orientation, inner) {
+  /* Gutenberg resolves a DOM node back to its block with
+   * closest(BLOCK_SELECTOR) + node.id.slice( "block-".length ), so a preview
+   * root needs both data-block and id="block-<clientId>" to be selectable on
+   * its own instead of falling back to the outermost menu block. */
+  function blockDomProps(clientId) {
+    return clientId ? { id: 'block-' + clientId, 'data-block': clientId } : {};
+  }
+
+  /* data-block + id let Gutenberg map this element back to its block, so a
+   * click selects the menu item (or panel block) instead of the whole menu. */
+  function navItemPreview(a, orientation, inner, isActive, clientId) {
     var type = a.submenuType || 'none';
     var hasPanel = type !== 'none';
     var label = a.label || '';
@@ -287,24 +320,33 @@
 
     return e(
       'div',
-      {
-        className: vertical
-          ? 'poly-vertical-item-wrap'
-          : 'poly-nav-item-wrap' + ((type === 'mega' || type === 'half-mega') ? ' poly-nav-item-wrap--mega' : ''),
-        'data-item-id': a.id || '',
-        'data-trigger': trigger
-      },
+      Object.assign(
+        {
+          className: (vertical
+            ? 'poly-vertical-item-wrap'
+            : 'poly-nav-item-wrap' + ((type === 'mega' || type === 'half-mega') ? ' poly-nav-item-wrap--mega' : ''))
+            // style.css already styles .is-selected/.is-expanded the way the
+            // frontend marks its active item — reuse it in the editor.
+            + (isActive ? ' is-selected is-active' : ''),
+          'data-item-id': a.id || '',
+          'data-trigger': trigger
+        },
+        blockDomProps(clientId)
+      ),
       link,
       inner
     );
   }
 
-  function panelItemPreview(a, inner) {
+  function panelItemPreview(a, inner, clientId) {
     var role = a.role || 'link';
     if (role === 'column') {
       return e(
         'div',
-        { className: 'poly-submenu-column' + (a.isHighlightedCard ? ' is-promo-card' : '') },
+        Object.assign(
+          { className: 'poly-submenu-column' + (a.isHighlightedCard ? ' is-promo-card' : '') },
+          blockDomProps(clientId)
+        ),
         e('div', { className: 'poly-column-blocks' }, inner)
       );
     }
@@ -383,7 +425,7 @@
         );
     }
 
-    return e('div', { className: 'gb-core-block-wrapper' }, body, inner);
+    return e('div', Object.assign({ className: 'gb-core-block-wrapper' }, blockDomProps(clientId)), body, inner);
   }
 
   /* ---------------------------------------------------------------------- */
@@ -559,6 +601,9 @@
       e(
         'div',
         editor.useBlockProps({
+          // useBlockProps already merges the block's custom className
+          // attribute (e.g. "site-mega-menu site-mega-menu--full-header"),
+          // so the root matches the frontend class list 1:1.
           className: 'jankx-menu-editor poly-frontend poly-frontend--' + (vertical ? 'vertical' : 'horizontal')
             + (a.stickyHeader ? ' poly-frontend--sticky' : ''),
           'data-poly-menu': true,
@@ -584,11 +629,14 @@
       : 24;
 
     var innerProps = editor.useInnerBlocksProps(
-      {
-        className: vertical ? 'poly-vertical-nav' : 'poly-primary-nav',
-        style: { gap: gap + 'px' },
-        'aria-label': a.label || __('Menu chính')
-      },
+      Object.assign(
+        {
+          className: vertical ? 'poly-vertical-nav' : 'poly-primary-nav',
+          style: { gap: gap + 'px' },
+          'aria-label': a.label || __('Menu chính')
+        },
+        blockDomProps(props.clientId)
+      ),
       {
         template: [
           [MENU_ITEM, { label: __('Mục 1') }],
@@ -638,6 +686,18 @@
     var inPanel = !!context['jankx/menuParent'];
     var isColumn = a.role === 'column';
     var type = a.submenuType || 'none';
+
+    /* Frontend opens a panel when its item is active (view.js). In the editor
+     * that means "the item itself or one of its inner blocks is selected" —
+     * the panel then stays open while the user edits its content. Hovering the
+     * item opens it too (see src/editor.css). */
+    var isActive = data.useSelect(function (select) {
+      var store = typeof select === 'function' ? select('core/block-editor') : null;
+      return !!store && (
+        typeof store.isSelected === 'function' && store.isSelected(props.clientId) ||
+        typeof store.hasSelectedInnerBlock === 'function' && store.hasSelectedInnerBlock(props.clientId, true)
+      );
+    }, [props.clientId]);
 
     useEffect(
       function () {
@@ -755,8 +815,8 @@
     }
 
     var preview = inPanel
-      ? panelItemPreview(a, inner)
-      : navItemPreview(a, context['jankx/menuOrientation'] === 'vertical' ? 'vertical' : 'horizontal', inner);
+      ? panelItemPreview(a, inner, props.clientId)
+      : navItemPreview(a, context['jankx/menuOrientation'] === 'vertical' ? 'vertical' : 'horizontal', inner, isActive, props.clientId);
 
     return e(
       Fragment,
@@ -824,10 +884,13 @@
       ),
       e(
         'div',
-        {
-          className: 'poly-submenu ' + panelModifier(props.context, 'poly-submenu--mega')
-            + ' anchor-item layout-' + layout
-        },
+        Object.assign(
+          {
+            className: 'poly-submenu ' + panelModifier(props.context, 'poly-submenu--mega')
+              + ' anchor-item layout-' + layout
+          },
+          blockDomProps(props.clientId)
+        ),
         e('div', innerProps),
         footer
       )
@@ -865,10 +928,13 @@
       ),
       e(
         'div',
-        {
-          className: 'poly-submenu ' + panelModifier(props.context, 'poly-submenu--dropdown')
-            + ' anchor-item layout-' + layout
-        },
+        Object.assign(
+          {
+            className: 'poly-submenu ' + panelModifier(props.context, 'poly-submenu--dropdown')
+              + ' anchor-item layout-' + layout
+          },
+          blockDomProps(props.clientId)
+        ),
         e('div', innerProps)
       )
     );

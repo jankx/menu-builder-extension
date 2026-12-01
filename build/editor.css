@@ -1,79 +1,138 @@
 /* Editor-only adjustments: keep the Gutenberg canvas looking like the
- * frontend while making the panel/appender areas editable. */
+ * frontend while making the panel/appender areas editable.
+ *
+ * The preview markup (src/nested-blocks.js) mirrors templates/menu.php, so
+ * these rules deliberately delegate all layout decisions back to style.css:
+ * the editor only adds what the editor itself needs — which panel is open,
+ * keeping the nav visible below the frontend breakpoint, and editor chrome.
+ */
 
 .wp-block-jankx-polymorphic-menu.jankx-menu-editor {
   max-width: 100%;
   width: 100%;
 }
 
-/* Frontend hides these until JS opens them. In the editor they must stay
- * visible so inner blocks can be selected, dragged and appended. */
+/* Header container behaves exactly like the frontend
+ * (.site-mega-menu--full-header .poly-header-container) even when the block
+ * is used without that className, so brand / nav / actions stay on one row.
+ * --container-padding is left unresolved exactly as on the frontend (the theme
+ * never defines it), so the padding computes to 0 on both sides. */
+.jankx-menu-editor .poly-header-container,
+.jankx-menu-editor .site-mega-menu--full-header .poly-header-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 14px var(--container-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* The editor window can be narrower than the 1024px frontend breakpoint —
+ * the media query in style.css would hide the desktop nav. Force it visible
+ * so the canvas always previews the desktop layout. */
 .jankx-menu-editor .poly-primary-nav,
 .jankx-menu-editor .poly-vertical-nav {
   display: flex !important;
-  flex-wrap: wrap;
 }
 
-.jankx-menu-editor .poly-header-container {
-  align-items: center;
+.jankx-menu-editor .poly-login-link {
+  display: inline-flex !important;
+}
+
+.jankx-menu-editor .poly-vertical-sidebar {
+  display: flex !important;
+}
+
+/* Gutenberg wraps every block's markup in its own div inside the nav; on the
+ * frontend the item wrap IS the nav's direct child. Make that wrapper a
+ * transparent flex box so the item — and the link's height:100% — resolve the
+ * same way they do on the frontend. */
+.jankx-menu-editor .poly-primary-nav > div:not(.block-editor-button-block-appender),
+.jankx-menu-editor .poly-vertical-nav > div:not(.block-editor-button-block-appender) {
   display: flex;
-  flex: 1;
-  gap: 20px;
-  min-height: 72px;
+  align-items: stretch;
+  height: 100%;
 }
 
-.jankx-menu-editor .poly-site-header {
-  height: auto;
-  min-height: 72px;
+/* Gutenberg marks every InnerBlocks host with .block-editor-block-list__layout
+ * (position: relative) — the frontend has none of those boxes, so in the editor
+ * they would become the containing block of an absolutely positioned submenu
+ * and anchor it to a 40px-wide strip instead of the menu item / header bar.
+ * Neutralise them: the panel then anchors to exactly what it does on the
+ * frontend — the menu item, or the header container for full-width mega panels
+ * (.poly-nav-item-wrap--mega is static by design in style.css). */
+.jankx-menu-editor .poly-menu-item-inner,
+.jankx-menu-editor .poly-primary-nav,
+.jankx-menu-editor .poly-vertical-nav {
+  position: static;
 }
 
-.jankx-menu-editor .poly-menu-root-inner {
-  display: flex;
-  flex: 1;
-  min-width: 0;
+/* Brand and login must stay on one line, exactly like the desktop frontend
+ * (the site-title brand is plain text, so it would otherwise break into
+ * words as soon as the canvas gets narrow). */
+.jankx-menu-editor .poly-brand-lockup,
+.jankx-menu-editor .poly-login-link,
+.jankx-menu-editor .poly-header-cta {
+  white-space: nowrap;
 }
 
-.jankx-menu-editor .poly-menu-item-inner {
+/* -------------------------------------------------------------------------
+ * Submenus: same anchored overlays as the frontend.
+ * style.css hides every .poly-submenu until view.js opens it; the editor keeps
+ * the same default (hidden) and decides which one is open — the selected item,
+ * or the item currently under the pointer (mirrors view.js hover/click).
+ * ---------------------------------------------------------------------- */
+.jankx-menu-editor .poly-nav-item-wrap .poly-submenu,
+.jankx-menu-editor .poly-vertical-item-wrap .poly-submenu {
+  display: none;
+}
+
+.jankx-menu-editor .poly-nav-item-wrap.is-active .poly-submenu,
+.jankx-menu-editor .poly-nav-item-wrap:hover .poly-submenu,
+.jankx-menu-editor .poly-vertical-item-wrap.is-active .poly-submenu,
+.jankx-menu-editor .poly-vertical-item-wrap:hover .poly-submenu {
   display: block;
-  min-width: 0;
 }
 
-.jankx-menu-editor .poly-submenu {
-  display: block !important;
-  left: auto !important;
-  margin-top: 10px;
-  max-width: none !important;
-  position: relative !important;
-  right: auto !important;
-  top: auto !important;
-  width: auto !important;
-}
-
-.jankx-menu-editor .poly-submenu-grid {
-  width: 100%;
+/* The link itself is inert so a click selects the block instead of
+ * navigating, which also suppresses its :hover styling — reproduce the
+ * frontend active/hover treatment on the wrapper instead. */
+.jankx-menu-editor .poly-nav-link,
+.jankx-menu-editor .poly-vertical-link {
+  pointer-events: none;
 }
 
 .jankx-menu-editor .poly-nav-item-wrap,
 .jankx-menu-editor .poly-vertical-item-wrap {
-  display: block;
+  cursor: pointer;
 }
 
-/* Full mega menu should occupy the whole container in the canvas too. */
-.jankx-menu-editor .poly-nav-item-wrap--mega {
-  flex: 0 0 100%;
-  width: 100%;
+.jankx-menu-editor .poly-nav-item-wrap:hover .poly-nav-link {
+  color: #0f172a;
+  font-weight: 600;
 }
 
-.jankx-menu-editor .poly-submenu--mega {
-  width: 100% !important;
+.jankx-menu-editor .poly-vertical-item-wrap:hover .poly-vertical-link {
+  background-color: var(--accent-soft, #eff8ff);
+  color: var(--accent-primary, #1570ef);
 }
 
-.jankx-menu-editor .poly-nav-link,
-.jankx-menu-editor .poly-vertical-link {
-  cursor: default;
-  pointer-events: none;
+/* Vertical mode: the frontend flies the panel out of the sidebar
+ * (.poly-vertical-flyout-pane) instead of dropping it below the item. */
+.jankx-menu-editor.poly-frontend--vertical .poly-submenu.anchor-item {
+  top: 0;
+  left: calc(100% + 18px);
+  width: 740px;
+  max-width: 70vw;
+  border: 1px solid var(--border-hairline, #e2e8f0);
+  border-left: 3px solid var(--accent-primary, #1570ef);
+  border-radius: 10px;
 }
 
+/* Frontend keeps these for real devices; the editor canvas has no viewport,
+ * so they are editor chrome and stay hidden (same as the >=1024px rule). */
 .jankx-menu-editor .poly-mobile-toggle-btn,
 .jankx-menu-editor .poly-compact-surface,
 .jankx-menu-editor .poly-push-drawer,
@@ -81,8 +140,22 @@
   display: none !important;
 }
 
+/* Appenders: keep them reachable, but flush (no margins) so the header row
+ * keeps the frontend's natural height (72px), and visually subdued. */
+.jankx-menu-editor .block-list-appender {
+  opacity: 0.35;
+  transition: opacity 0.12s ease-out;
+}
+
+.jankx-menu-editor .block-list-appender:hover,
+.jankx-menu-editor .poly-nav-item-wrap:hover .block-list-appender,
+.jankx-menu-editor .poly-nav-item-wrap.is-active .block-list-appender,
+.jankx-menu-editor .poly-header-container > .block-list-appender:hover {
+  opacity: 1;
+}
+
 .jankx-menu-editor .block-editor-button-block-appender {
-  margin: 6px 0;
+  margin: 0;
 }
 
 .jankx-menu-editor .poly-primary-nav > .block-editor-button-block-appender,
@@ -90,6 +163,7 @@
   align-self: center;
 }
 
+/* Hover affordance for the editable pieces. */
 .jankx-menu-editor .gb-core-block-wrapper:hover,
 .jankx-menu-editor .poly-submenu-column:hover {
   border-color: var(--border-strong, #cbd5e1);
