@@ -2,7 +2,7 @@
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
     "name": "jankx/menu-wrapper",
-    "version": "2.0.1",
+    "version": "2.0.2",
     "title": "Menu Wrapper",
     "category": "jankx",
     "description": "Nhóm các Menu Item thành một thanh điều hướng.",

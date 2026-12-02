@@ -2,7 +2,7 @@
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
     "name": "jankx/mega-menu-grid",
-    "version": "2.0.1",
+    "version": "2.0.2",
     "title": "Mega Menu Grid",
     "category": "jankx",
     "description": "Panel mega menu gồm các Menu Item/cột con.",

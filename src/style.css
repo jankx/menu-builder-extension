@@ -1125,6 +1125,31 @@ body.poly-menu-pushed.poly-menu-push-right {
   display: flex;
 }
 
+/* The mobile accordion reuses the desktop submenu markup. Reveal the nested
+   panel and reset its absolute positioning so its items flow inside the
+   drawer instead of staying hidden/clipped. */
+.poly-frontend .poly-accordion-item.is-open .poly-accordion-body .poly-submenu {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: block;
+  left: auto;
+  max-width: none;
+  padding: 0;
+  position: static;
+  right: auto;
+  top: auto;
+  width: auto;
+}
+
+.poly-frontend .poly-accordion-item.is-open .poly-accordion-body .poly-submenu-grid {
+  grid-template-columns: 1fr !important;
+}
+
+.poly-frontend .poly-accordion-item.is-open .poly-accordion-body .poly-submenu-column {
+  padding: 0;
+}
+
 .poly-frontend .poly-accordion-item.is-open .poly-accordion-chevron {
   transform: rotate(180deg);
 }
